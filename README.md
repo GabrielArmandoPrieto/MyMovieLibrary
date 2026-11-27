@@ -68,7 +68,7 @@ Create or restore the required databases (`MyMovieLibrary`, `MyMovieLibrary.Beyo
 
 1. Navigate to `Angular/MyMovieLibrary-Web` and install dependencies:
 
-   ```
+   ```bash
    npm install
    ```
 
@@ -76,8 +76,8 @@ Create or restore the required databases (`MyMovieLibrary`, `MyMovieLibrary.Beyo
 
 3. Start the frontend development server:
 
-   ```
-   npm start
+   ```bash
+   npm run start
    ```
 
 ## Notes
