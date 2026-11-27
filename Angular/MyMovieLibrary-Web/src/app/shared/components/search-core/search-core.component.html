@@ -1,0 +1,155 @@
+<div class="search-container" *transloco="let t; prefix: 'search'">
+  @if (this.renderType() === 'search-home') {
+    <div class="scope-selector-wrapper">
+      @for (option of scopeOptions; track option.id) {
+        @if (option.visible()) {
+          <label class="scope-pill" [class.active]="searchScope() === option.id">
+            <input
+              type="radio"
+              name="searchScope"
+              [value]="option.id"
+              [checked]="searchScope() === option.id"
+              (change)="setScope(option.id)"
+              [disabled]="submitting()"
+            />
+            <span>{{ t(option.labelKey) }}</span>
+          </label>
+        }
+      }
+    </div>
+  }
+
+  <form (submit)="onSearch($event)" class="search-form">
+    <div class="form-group search-input-wrapper">
+      @if (!isBookmark()) {
+        <input
+          type="text"
+          [value]="queryInput()"
+          (input)="onQueryInput($event)"
+          name="searchQuery"
+          [placeholder]="renderType() === 'search-home' ? t('placeholder_default') : t('placeholder_add_mode')"
+          [disabled]="submitting()"
+          autocomplete="off"
+        />
+      }
+      @else {
+        <app-bookmarks-dropdown
+          name="bookmarkSelect"
+          [ngModel]="bookmarks()"
+          [disabled]="submitting()"
+          (ngModelChange)="setBookmark($event)">
+        </app-bookmarks-dropdown>
+      }
+
+      @if (queryInput()) {
+        <button type="button" class="clear-btn" (click)="clearSearch()">
+          ✕
+        </button>
+      }
+    </div>
+
+    <button type="submit" class="btn-action" [disabled]="isSubmitDisable()">
+      {{ t('btn_search') }}
+    </button>
+  </form>
+
+  @if (!isCrawl()) {
+     <div class="media-type-filters">
+       <div class="filters-group">
+         <span class="filter-label">{{ t('label_filter_by') }}:</span>
+         <div class="filter-options">
+           @for (media of mediaTypeOptions; track media.id) {
+              @if (media.visible()) {
+                <label
+                  class="checkbox-chip"
+                  [class.active]="isMediaTypeSelected(media.id)"
+                >
+                  <input
+                    type="checkbox"
+                    [disabled]="submitting()"
+                    [checked]="isMediaTypeSelected(media.id)"
+                    (change)="toggleMediaType(media.id)"
+                  />
+                  <span class="custom-checkbox"></span>
+                  <span>{{ t(media.labelKey) }}</span>
+                </label>
+              }
+           }
+         </div>
+       </div>
+
+       @if (renderType() === 'search-home') {
+         @if (searchS.updateTitlesMode() !== 'none') {
+           <div class="bulk-edit-actions">
+            @if (searchS.updateTitlesMode() === 'update-button') {
+              <button type="button" class="btn-update-titles small" (click)="getUpdatableFields()">
+                {{ t('button_update_fields') }}
+              </button>
+            }
+            @if (searchS.updateTitlesMode() === 'cancel-submit') {
+              <button type="button" class="btn-cancel small" (click)="onCancelUpdatableFields()">
+                {{ 'commons.cancel' | transloco }}
+              </button>
+              <button type="button" class="btn-submit small" (click)="onUpdateAllTitles()">
+                {{ t('button_update_fields') }}
+              </button>
+            }
+           </div>
+         }
+       }
+     </div>
+  }
+  @else {
+    <div class="media-type-filters">
+      <div class="filters-group">
+        <span class="filter-label">{{ t('label_filter_by') }}:</span>
+        <div class="filter-options">
+          @for (media of mediaTypeToCrawlOptions; track media.id) {
+            <label
+              class="checkbox-chip"
+              [class.active]="isCrawlMediaTypeSelected(media.id)"
+            >
+              <input
+                type="radio"
+                name="crawlMediaType"
+                [disabled]="submitting()"
+                [checked]="isCrawlMediaTypeSelected(media.id)"
+                (change)="setCrawlMediaType(media.id)"
+              />
+              <span class="custom-checkbox"></span>
+              <span>{{ t(media.labelKey) }}</span>
+            </label>
+          }
+        </div>
+      </div>
+    </div>
+  }
+
+  <div class="search-results-viewport">
+    @if (isLocalScope()) {
+      <div class="results-list">
+        @for (item of searchResults(); track item.mediaType + '_' + item.id) {
+          <app-search-local-item [item]="item" [type]="getItemType()" (itemSelected)="onItemSelected($event)" />
+        }
+      </div>
+    }
+    @else {
+      <div class="results-list">
+        @for (item of searchCrawlResults(); track item.mediaType + '_' + item.id) {
+          <app-search-crawl-item [item]="item" />
+        }
+      </div>
+    }
+  </div>
+</div>
+<ion-infinite-scroll [disabled]="infiniteScrollDisabled()" (ionInfinite)="loadMore($event)">
+  <ion-infinite-scroll-content loadingSpinner="dots"></ion-infinite-scroll-content>
+</ion-infinite-scroll>
+
+@if (displayAnchorTo()) {
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed" class="scroll-to-top-fab" [class.is-crawl]="isCrawl()">
+    <ion-fab-button (click)="scrollToTop()" size="small">
+      <ion-icon name="arrow-up-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+}

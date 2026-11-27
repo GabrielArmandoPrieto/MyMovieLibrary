@@ -1,0 +1,122 @@
+<ion-header class="directory-explorer-container ion-no-border">
+  <ng-content *transloco="let t; prefix: 'cd'">
+    <div class="explorer-header header">
+      <div class="navigation-toolbar">
+        <!-- Barra de ruta tipo Windows para CDs -->
+        <div class="breadcrumb-bar" [class.disabled]="submitting()">
+          <ion-icon name="disc-outline" class="folder-icon-bar"></ion-icon>
+          <span class="path-text">
+            <span (click)="goToRoot()">{{ t('root') }}</span>
+            @if (cdS.cd(); as currentCd) {
+              > <span>{{ currentCd.title }}</span>
+            }
+          </span>
+        </div>
+      </div>
+    </div>
+  </ng-content>
+</ion-header>
+
+<ion-content class="directory-explorer-container">
+  <ng-content *transloco="let t; prefix: 'cd'">
+    <!-- Encabezado con botones de acción según el modo de edición -->
+    <div class="explorer-header">
+      @if (editModeS.isOnEditMode()) {
+        <div class="header-actions">
+          @if (isRoot()) {
+            <button type="button" class="btn-action small" [disabled]="submitting()" (click)="addCd()">
+              <ion-icon name="add-outline"></ion-icon>
+              {{ t('add_cd') }}
+            </button>
+            <button type="button" class="btn-action small" [disabled]="submitting() || !selectedCdId()" (click)="editCd()">
+              <ion-icon name="create-outline"></ion-icon>
+              {{ t('edit_cd') }}
+            </button>
+            <button type="button" class="btn-cancel small" [disabled]="submitting() || !selectedCdId()" (click)="deleteSelectedCd()">
+              <ion-icon name="remove-circle-outline"></ion-icon>
+              {{ t('remove_cd') }}
+            </button>
+          } @else {
+            <button type="button" class="btn-action small" [disabled]="submitting()" (click)="addItems()">
+              <ion-icon name="add-circle-outline"></ion-icon>
+              {{ t('add') }}
+            </button>
+            <button type="button" class="btn-cancel small" [disabled]="!currentItemsContainMedia() || submitting()" (click)="removeItems()">
+              <ion-icon name="remove-circle-outline"></ion-icon>
+              {{ t('remove') }}
+            </button>
+            <button type="button" class="btn-action small" [disabled]="submitting()" (click)="editCd()">
+              <ion-icon name="create-outline"></ion-icon>
+              {{ t('edit_cd') }}
+            </button>
+            <button type="button" class="btn-cancel small" [disabled]="submitting()" (click)="deleteCurrentCd()">
+              <ion-icon name="remove-circle-outline"></ion-icon>
+              {{ t('remove_cd') }}
+            </button>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Vista de elementos con conmutador flotante de vista (Lista / Cuadrícula) -->
+    <fieldset [disabled]="submitting()" class="explorer-fieldset">
+      <div class="view-mode-toggle">
+        <button
+          type="button"
+          class="toggle-btn"
+          [class.active]="navigationS.viewModeCD() === 'list'"
+          (click)="setViewMode('list')"
+          title="Vista Lista">
+          <ion-icon name="list-outline"></ion-icon>
+        </button>
+        <button
+          type="button"
+          class="toggle-btn"
+          [class.active]="navigationS.viewModeCD() === 'grid'"
+          (click)="setViewMode('grid')"
+          title="Vista Cuadrícula">
+          <ion-icon name="grid-outline"></ion-icon>
+        </button>
+      </div>
+
+      <div class="explorer-list" [class.grid-view]="navigationS.viewModeCD() === 'grid'">
+        <!-- Vista Raíz: Lista de CDs -->
+        @if (isRoot()) {
+          @for (item of cdS.rootCDs(); track `cd_${item.idCd}`) {
+            <div class="explorer-row" (click)="goToDetail(item)">
+              @if (editModeS.isOnEditMode()) {
+                <div class="radio-selector" (click)="selectCd(item.idCd, $event)">
+                  <input
+                    type="radio"
+                    name="cdSelection"
+                    [checked]="selectedCdId() === item.idCd" />
+                </div>
+              }
+              <ion-icon class="folder" name="disc-outline"></ion-icon>
+              <span class="item-name">{{ item.title }}</span>
+            </div>
+          }
+        }
+        <!-- Vista Detalle: Contenidos del CD -->
+        @else {
+          @for (item of currentItems(); track `${item.type}_${item.id}`) {
+            <div class="explorer-row" (click)="goToDetail(item)">
+              @if (navigationS.viewModeCD() === 'grid' && item.url) {
+                <div class="thumbnail-wrapper">
+                  <img [src]="item.url" [alt]="item.title" class="thumbnail-img" />
+                </div>
+              } @else {
+                <ion-icon
+                  [name]="getItemIcon(item)"
+                  [class.movie]="isMovie(item)"
+                  [class.episode]="isEpisode(item)">
+                </ion-icon>
+              }
+              <span class="item-name">{{ item.title }}</span>
+            </div>
+          }
+        }
+      </div>
+    </fieldset>
+  </ng-content>
+</ion-content>

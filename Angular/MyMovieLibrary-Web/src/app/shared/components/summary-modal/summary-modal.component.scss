@@ -1,0 +1,37 @@
+ion-content {
+  --background: var(--ion-background-color, #ffffff);
+}
+
+.summary-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 16px;
+
+  app-search-local-item {
+    width: 100%;
+    display: block;
+  }
+}
+
+.empty-summary {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  text-align: center;
+
+  p {
+    color: var(--ion-color-medium, #92949c);
+    font-size: 1rem;
+    font-weight: 500;
+  }
+}
+
+ion-toolbar {
+  --border-style: none;
+
+  ion-title {
+    font-weight: 600;
+  }
+}

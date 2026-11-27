@@ -1,0 +1,11 @@
+ion-content {
+  --background: var(--ion-background-color, #ffffff);
+}
+
+ion-toolbar {
+  --border-style: none;
+
+  ion-title {
+    font-weight: 600;
+  }
+}

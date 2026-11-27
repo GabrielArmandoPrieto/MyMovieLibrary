@@ -1,0 +1,114 @@
+:host {
+  display: block;
+}
+
+ion-modal.custom-input-modal {
+  --width: 90%;
+  --max-width: 420px;
+  --border-radius: 12px;
+  --box-shadow: none; // Quita la sombra general del modal
+  --background: #ffffff;
+
+  &::part(content) {
+    height: fit-content;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: none !important; // Fuerza remover la sombra del contenedor de Ionic
+  }
+
+  ion-header {
+    box-shadow: none;
+
+    ion-toolbar {
+      --background: #ffffff;
+      --border-color: transparent;
+      --border-width: 0;
+      --min-height: 48px;
+      padding: 8px 8px 0 8px;
+
+      ion-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #202124;
+        padding-inline: 8px;
+      }
+    }
+  }
+
+  .modal-body {
+    padding: 12px 16px 8px 16px;
+    background: #ffffff;
+
+    .modal-message {
+      font-size: 13px;
+      color: #5f6368;
+      margin: 0 0 10px 0;
+      line-height: 1.4;
+    }
+
+    .input-field-wrapper {
+      width: 100%;
+
+      .custom-textarea-input {
+        width: 100%;
+        min-height: 70px;
+        padding: 8px 0;
+        border: none;
+        border-radius: 0;
+        font-size: 14px;
+        font-family: inherit;
+        color: #202124;
+        background-color: transparent;
+        outline: none;
+        resize: none;
+        box-sizing: border-box;
+
+        &:focus {
+          background-color: transparent;
+          border: none;
+          box-shadow: none;
+        }
+
+        &::placeholder {
+          color: #9aa0a6;
+        }
+      }
+    }
+  }
+
+  ion-footer {
+    box-shadow: none;
+
+    ion-toolbar {
+      --background: #ffffff;
+      --border-color: transparent;
+      --border-width: 0;
+      --min-height: 48px;
+      padding: 0 12px 8px 12px;
+
+      ion-buttons {
+        gap: 8px;
+
+        ion-button {
+          font-size: 13px;
+          font-weight: 500;
+          height: 34px;
+          --border-radius: 6px;
+          margin: 0;
+          text-transform: none;
+
+          &[fill="solid"] {
+            --background: #1a73e8;
+            --background-hover: #1557b0;
+            --color: #ffffff;
+          }
+
+          &[fill="clear"] {
+            --color: #5f6368;
+            --color-hover: #202124;
+          }
+        }
+      }
+    }
+  }
+}

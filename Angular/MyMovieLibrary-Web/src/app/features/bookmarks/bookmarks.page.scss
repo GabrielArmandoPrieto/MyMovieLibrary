@@ -1,0 +1,54 @@
+@use "../../../app/shared/styles/explorer";
+
+.bookmark-detail-panel {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    label {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      border-radius: 6px;
+      border: 1px solid var(--ion-color-medium-tint);
+      background: var(--ion-background-color);
+      color: var(--ion-text-color);
+      font-family: inherit;
+
+      &:focus {
+        outline: none;
+        border-color: var(--ion-color-primary);
+      }
+    }
+  }
+
+  .read-only-detail {
+    h3 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.2rem;
+      color: var(--ion-color-primary);
+    }
+
+    .notes-text {
+      white-space: pre-wrap;
+      color: var(--ion-color-medium-shade);
+      line-height: 1.5;
+    }
+  }
+
+  .empty-selection {
+    text-align: center;
+    color: var(--ion-color-medium);
+    padding: 2rem 0;
+  }
+}

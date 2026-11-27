@@ -1,0 +1,371 @@
+ion-content {
+  --background: #ffffff !important;
+  --ion-background-color: #ffffff !important;
+  background: #ffffff !important;
+}
+
+.season-detail-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+
+  .hero-banner {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    background-color: #0f172a;
+
+    .banner-overlay {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.7) 0%, rgba(15, 23, 42, 0.95) 100%);
+      padding: 2rem 1.5rem;
+      color: #ffffff;
+
+      .hero-content {
+        display: flex;
+        gap: 1.5rem;
+        max-width: 1200px;
+        margin: 0 auto;
+
+        @media (max-width: 768px) {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .poster-wrapper {
+          width: 150px;
+          height: 225px;
+          border-radius: 8px;
+          overflow: hidden;
+          background: #1e293b;
+          flex-shrink: 0;
+          box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+          }
+
+          .poster-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            font-size: 3rem;
+            color: #64748b;
+          }
+        }
+
+        .main-info {
+          display: flex;
+          flex-direction: column;
+          gap: 0.5rem;
+
+          .series-title-link {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #38bdf8;
+            cursor: pointer;
+            transition: color 0.15s ease;
+
+            &:hover {
+              color: #7dd3fc;
+              text-decoration: underline;
+            }
+          }
+
+          .title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0;
+            line-height: 1.2;
+          }
+
+          .meta-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+
+            .bullet {
+              color: #64748b;
+            }
+          }
+
+          .overview-section {
+            margin-top: 0.5rem;
+
+            h3 {
+              font-size: 1rem;
+              font-weight: 600;
+              margin-bottom: 0.3rem;
+            }
+
+            p {
+              font-size: 0.9rem;
+              color: #e2e8f0;
+              line-height: 1.5;
+              margin: 0;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .content-body {
+    display: flex;
+    gap: 2rem;
+    padding: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+    }
+
+    .left-column {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+
+      .episodes-section {
+        h2 {
+          font-size: 1.2rem;
+          font-weight: 600;
+          color: #0f172a;
+          margin-bottom: 1rem;
+        }
+
+        .episodes-list {
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+
+          .episode-card {
+            display: flex;
+            gap: 1rem;
+            padding: 0.8rem;
+            border-radius: 8px;
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+            &:hover {
+              transform: translateY(-2px);
+              box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            }
+
+            @media (max-width: 600px) {
+              flex-direction: column;
+            }
+
+            .episode-img {
+              position: relative;
+              width: 160px;
+              aspect-ratio: 16/9;
+              border-radius: 6px;
+              overflow: hidden;
+              background: #f1f5f9;
+              flex-shrink: 0;
+
+              @media (max-width: 600px) {
+                width: 100%;
+              }
+
+              img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+              }
+
+              .poster-placeholder {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                height: 100%;
+                font-size: 1.8rem;
+                color: #94a3b8;
+              }
+            }
+
+            .episode-info {
+              display: flex;
+              flex-direction: column;
+              gap: 0.3rem;
+              flex: 1;
+
+              .episode-header {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+
+                .ep-number {
+                  font-size: 0.85rem;
+                  font-weight: 700;
+                  color: #2563eb;
+                  background-color: #eff6ff;
+                  padding: 0.15rem 0.4rem;
+                  border-radius: 4px;
+                }
+
+                .ep-title {
+                  font-size: 0.95rem;
+                  font-weight: 600;
+                  color: #0f172a;
+                }
+              }
+
+              .ep-meta {
+                display: flex;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 8px;
+                margin-top: 2px;
+                margin-bottom: 4px;
+                font-size: 0.85rem;
+                color: var(--ion-color-medium);
+
+                .bookmark-chip {
+                  display: inline-flex;
+                  align-items: center;
+                  justify-content: center;
+                  gap: 4px;
+                  background-color: #fffdf0;
+                  border: 1px solid #ffe58f;
+                  border-radius: 6px;
+                  padding: 2px 8px;
+                  font-size: 0.8rem;
+                  font-weight: 500;
+                  color: #d48806;
+                  line-height: 1;
+
+                  ion-icon {
+                    font-size: 0.9rem;
+                    color: #d48806;
+                    display: flex;
+                    align-items: center;
+                  }
+
+                  span {
+                    display: inline-block;
+                    line-height: 1;
+                  }
+                }
+              }
+
+              .ep-overview {
+                font-size: 0.83rem;
+                color: #475569;
+                line-height: 1.4;
+                margin: 0;
+                display: -webkit-box;
+                -webkit-line-clamp: 3;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+              }
+
+              .ep-bookmarks-edit {
+                margin-top: 8px;
+                max-width: 250px;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .right-column.sidebar {
+      width: 300px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+
+      @media (max-width: 768px) {
+        width: 100%;
+      }
+
+      .sidebar-block {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        .location-chip {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+          padding: 0.45rem 0.85rem;
+          border-radius: 8px;
+          font-size: 0.85rem;
+          font-weight: 500;
+          cursor: pointer;
+          width: fit-content;
+          max-width: 100%;
+          transition: background-color 0.15s ease;
+
+          span {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+
+          &.directory {
+            background-color: #f0edff;
+            color: #5925dc;
+
+            &:hover {
+              background-color: #e4ddff;
+            }
+          }
+
+          &.cd {
+            background-color: #f1f5f9;
+            color: #475569;
+
+            &:hover {
+              background-color: #e2e8f0;
+            }
+          }
+
+          ion-icon {
+            font-size: 1.1rem;
+            flex-shrink: 0;
+          }
+        }
+
+        .tags-list {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.4rem;
+        }
+      }
+    }
+  }
+}
+
+.scroll-top-fab {
+  margin-bottom: 12px;
+  margin-end: 12px;
+  z-index: 999;
+
+  ion-fab-button {
+    --background: #2563eb;
+    --background-hover: #1d4ed8;
+    --background-activated: #1d4ed8;
+    --color: #ffffff;
+    --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    --border-radius: 50%;
+    width: 42px;
+    height: 42px;
+
+    ion-icon {
+      font-size: 22px;
+    }
+  }
+}

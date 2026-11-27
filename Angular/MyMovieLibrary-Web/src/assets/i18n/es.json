@@ -1,0 +1,258 @@
+{
+  "commons": {
+    "edit_mode": "Modo Edición",
+    "details": "Detalles",
+    "dir": "Dir",
+    "cd": "Cd",
+    "bookmarks": "Marcador(es)",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "submit": "Enviar",
+    "confirm": "Aceptar",
+    "remove": "Remover",
+    "add": "Agregar",
+    "back": "Volver",
+    "btn_translate_from_en": "Traducir",
+    "btn_translate_episodes_from_en": "Traducir Episodios",
+    "translating": "Traduciendo...",
+    "media_types": {
+      "movie": "Película",
+      "tv": "Serie",
+      "tvSeason": "Temporada",
+      "tvEpisode": "Episodio",
+      "castAndCrew": "Elenco y Equipo"
+    }
+  },
+  "login": {
+    "title": "MyMovieLibrary",
+    "subtitle": "Ingresa tus credenciales para acceder",
+    "label_username": "Usuario",
+    "placeholder_username": "Ingrese usuario",
+    "label_password": "Contraseña",
+    "placeholder_password": "Ingrese Contraseña",
+    "submit": "Iniciar Sesión",
+    "submitting": "Procesando...",
+    "InvalidUserPassword": "El usuario o la contraseña son incorrectos.",
+    "TooManyTries": "Has superado el límite de 3 intentos. Tu cuenta ha sido bloqueada por 12 horas.",
+    "Inactive": "La cuenta se encuentra inactiva. Contacta al administrador.",
+    "Error": "Ocurrió un error inesperado al procesar la solicitud."
+  },
+  "alerts": {
+    "ok": "Ok",
+    "cancel": "Cancelar",
+    "session_expired_title": "Sesión expirada",
+    "session_expired_message": "Tu sesión ha caducado por seguridad. Por favor, ingresa tus credenciales nuevamente.",
+    "error_title": "Error",
+    "unknown_error": "Error desconocido",
+    "search": {
+      "CriteriaCannotBeEmpty": "Debes ingresar un término de búsqueda.",
+      "CriteriaMustBe4CharsLong": "El término de búsqueda debe tener al menos 3 caracteres.",
+      "Error": "Ocurrió un problema al procesar la búsqueda. Inténtalo de nuevo."
+    },
+    "search_crawl": {
+      "ShortCriteriaLength": "Criterio de búsqueda muy corto",
+      "EmptyCriteriaInput": "Entrada de búsqueda vacía",
+      "Error": "Error",
+      "NoItems": "Sin resultados"
+    },
+    "edit_mode": {
+      "confirm_turn_off_title": "Desactivar modo edición",
+      "confirm_turn_off_message": "Tienes cambios sin guardar en la edición masiva. Si desactivas el modo de edición, perderás todos los cambios realizados.",
+      "confirm_lang_change_title": "Cambiar de idioma",
+      "confirm_lang_change_message": "Tienes cambios sin guardar en la edición masiva. Si cambias de idioma, perderás todos los cambios realizados.",
+      "search_change_title": "Realizar nueva búsqueda",
+      "search_change_message": "Tienes cambios sin guardar en la edición masiva de títulos. Si realizas una nueva búsqueda, perderás todos los cambios realizados."
+    },
+    "updatable_fields": {
+      "Error": "Ocurrió un error al obtener los campos editables.",
+      "Empty": "No se encontraron campos editables para este elemento.",
+      "InvalidOperation": "La operación solicitada no es válida."
+    },
+    "DirectoryResults": {
+      "Error": "Ha ocurrido un error inesperado",
+      "Empty": "No se encontraron datos",
+      "NotExist": "El elemento no existe",
+      "AlreadyExist": "El elemento ya existe",
+      "NeedsConfirmation_title": "Confirmación requerida",
+      "NeedsConfirmation": "La operación requiere confirmación",
+      "InvalidOperation": "Operación no válida",
+      "DestinationFolderIsASubfolder": "No se puede mover un directorio dentro de una de sus propias subcarpetas"
+    },
+    "enqueue": {
+      "IdRequired": "El identificador del contenido es obligatorio.",
+      "Wait24HoursToTryAgain": "Este contenido ya fue procesado recientemente. Debes esperar 24 horas para reintentar.",
+      "AlreadyPosted": "El contenido ya se encuentra encolado en la lista de espera para ser procesado."
+    },
+    "CDResults": {
+      "Error": "Ocurrió un error al procesar la solicitud en el CD.",
+      "Empty": "El CD no contiene elementos.",
+      "NotExist": "El CD especificado no existe.",
+      "AlreadyExist": "El elemento ya se encuentra agregado en el CD.",
+      "NeedsConfirmation": "Esta acción requiere confirmación previa.",
+      "InvalidOperation": "Operación no válida para este CD.",
+      "NeedsConfirmation_title": "Confirmar acción"
+    },
+    "BookmarkResults": {
+      "Error": "Ocurrió un error al procesar el marcador.",
+      "Empty": "El nombre del marcador no puede estar vacío.",
+      "NotExist": "El marcador seleccionado no existe.",
+      "AlreadyExist": "Ya existe un marcador con este nombre.",
+      "NeedsConfirmation": "Este marcador está asociado a carpetas o contenidos. ¿Deseas eliminarlo de todos modos?",
+      "NeedsConfirmation_title": "Confirmar eliminación",
+      "canCreateOnlyOnEN": "Solo es posible crear marcadores cuando la aplicación está en inglés."
+    },
+    "detailsResults": {
+      "Error": "Ocurrió un error al cargar el detalle.",
+      "NotExist": "El elemento solicitado no existe."
+    },
+    "automaticTranslation": {
+      "ModelDeprecatedOrNotFound": "El modelo de traducción no está disponible o no se encuentra.",
+      "ServiceUnavailable": "El servicio de traducción no está disponible en este momento. Inténtalo más tarde.",
+      "Error": "Ocurrió un error inesperado al procesar la traducción automática.",
+      "CantTranslateFromEn": "No es posible traducir cuando el idioma origen y destino es el mismo (inglés)."
+    },
+    "bulk_update_error": "No se pudo realizar la actualización de todos los medios seleccionados"
+  },
+  "inputs": {
+    "new_folder_title": "Nueva Carpeta",
+    "new_folder_placeholder": "Nombre de la carpeta",
+    "edit_folder_title": "Editar Carpeta",
+    "edit_folder_placeholder": "Nombre de la carpeta",
+    "new_cd_title": "Nuevo CD",
+    "new_cd_placeholder": "Ejemplo: A1",
+    "edit_cd_title": "Editar CD",
+    "edit_cd_placeholder": "Ejemplo: A1"
+  },
+  "menu": {
+    "directories": "Directorios",
+    "bookmarks": "Marcadores",
+    "cds": "CDs",
+    "tasks": "Tareas",
+    "search": "Buscar"
+  },
+  "common": {
+    "welcome": "Bienvenido {{name}}",
+    "status_idle": "Sistema Inactivo",
+    "logout": "Salir",
+    "login": "Iniciar"
+  },
+  "home": {
+    "title": "MyMovieLibrary",
+    "welcome": "¡Bienvenido a tu colección personalizada!",
+    "test": {
+      "title": "Español"
+    }
+  },
+  "search": {
+    "scope_crawl": "Crawl",
+    "scope_library": "Librería",
+    "scope_bookmarks": "Marcadores",
+    "title": "Búsqueda de Medios",
+    "subtitle": "Encuentra películas, series y contenido en tu biblioteca",
+    "placeholder_default": "Buscar por título, director o palabra clave...",
+    "placeholder_add_mode": "Buscar contenido para agregar a esta carpeta...",
+    "btn_search": "Buscar",
+    "btn_clear": "Limpiar",
+    "btn_add": "Agregar",
+    "btn_added": "Agregado",
+    "label_results": "Resultados de búsqueda",
+    "no_results": "No se encontraron resultados para tu búsqueda.",
+    "loading": "Buscando en la biblioteca...",
+    "error_search": "Ocurrió un error al realizar la búsqueda. Por favor, intenta de nuevo.",
+    "label_filter_by": "Tipos",
+    "media_all": "Todos",
+    "media_movie": "Películas",
+    "media_tv_series": "Series",
+    "media_tv_season": "Temporadas",
+    "media_tv_episode": "Episodios",
+    "media_cast_crew": "Elenco y Equipo",
+    "button_update_fields": "Actualizar Títulos"
+  },
+  "bookmarks_dropdown": {
+    "placeholder": "Selecciona Marcadores para buscar..."
+  },
+  "search_crawl": {
+    "btn_crawl": "Crawl",
+    "btn_detail": "Detalles",
+    "already_in_db": "En Biblioteca"
+  },
+  "PROCESSING_TASK_MEDIA_STEP": {
+    "0": "Iniciando...",
+    "1": "Procesando metadatos y créditos...",
+    "2": "Sincronizando temporadas...",
+    "3": "Sincronizando episodios...",
+    "4": "Descargando imágenes y archivos..."
+  },
+  "directory": {
+    "root": "Inicio",
+    "add": "Media",
+    "remove": "Media",
+    "add_folder": "Carpeta",
+    "remove_folder": "Carpeta",
+    "edit_folder": "Carpeta",
+    "delete_confirm_title": "Eliminar directorio",
+    "delete_confirm_message": "¿Estás seguro de que deseas eliminar este directorio? Esta acción no se puede deshacer y se eliminarán todos sus contenidos.",
+    "cut_folder": "Carpeta",
+    "paste_folder": "Carpeta",
+    "summary_title": "Contenido del Directorio",
+    "add_media_title": "Agregar Contenido al Directorio"
+  },
+  "cd": {
+    "summary_title": "Contenido del CD",
+    "add_media_title": "Agregar Contenido al CD",
+    "root": "CDs",
+    "add_cd": "CD",
+    "edit_cd": "CD",
+    "remove_cd": "CD",
+    "add": "Media",
+    "remove": "Media"
+  },
+  "bookmarks": {
+    "title": "Marcadores",
+    "new": "Nuevo",
+    "save": "Guardar",
+    "delete": "Eliminar",
+    "name_label": "Nombre del marcador",
+    "name_placeholder": "Ingresa el nombre del marcador...",
+    "notes_label": "Notas / Descripción",
+    "notes_placeholder": "Ingresa notas adicionales...",
+    "no_notes": "Sin notas adicionales",
+    "select_prompt": "Selecciona un marcador para ver sus detalles"
+  },
+  "media": {
+    "top_cast": "Reparto Principal",
+    "full_cast_crew_link": "Reparto Completo y Equipo",
+    "overview": "Resumen",
+    "budget": "Presupuesto",
+    "revenue": "Ingresos",
+    "cd": "CD",
+    "directory": "Directorio",
+    "bookmarks": "Marcadores",
+    "cast": "Reparto",
+    "crew": "Equipo"
+  },
+  "person": {
+    "top_productions": "Conocido(a) por",
+    "full_credits": "Créditos Completos",
+    "place_of_birth": "Lugar de Nacimiento",
+    "popularity": "Popularidad",
+    "acting": "Actuación",
+    "crew": "Equipo Técnico"
+  },
+  "series": {
+    "overview": "Sinopsis",
+    "seasons": "Temporadas",
+    "episodes": "Episodios",
+    "seasons_title": "Temporadas",
+    "download_episode_guide": "Descargar guía de episodios"
+  },
+  "season": {
+    "overview": "Sinopsis",
+    "episodes": "Episodios",
+    "episodes_title": "Episodios de la temporada"
+  },
+  "episode": {
+    "overview": "Sinopsis",
+    "season": "Temporada"
+  }
+}

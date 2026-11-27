@@ -1,0 +1,33 @@
+@if (alertS.currentAlert(); as alert) {
+  <div class="alert-backdrop" (click)="alertS.close()" *transloco="let t">
+    <div class="alert-card" [ngClass]="alert.type" (click)="$event.stopPropagation()">
+
+      <div class="alert-header">
+        <div class="icon-wrapper">
+          @switch (alert.type) {
+            @case ('error') { <ion-icon name="alert-circle-outline"></ion-icon> }
+            @case ('confirm') { <ion-icon name="help-circle-outline"></ion-icon> }
+            @default { <ion-icon name="information-circle-outline"></ion-icon> }
+          }
+        </div>
+        <h3 class="alert-title">{{ t(alert.translocoTitle!) }}</h3>
+      </div>
+
+      <div class="alert-body">
+        <p>{{ t(alert.translocoMessage) }}</p>
+      </div>
+
+      <div class="alert-actions">
+        @if (alert.type === 'confirm') {
+          <button type="button" class="btn-cancel" (click)="alertS.close()">
+            {{ t(alert.negativeTranslocoLabel || 'alerts.cancel') }}
+          </button>
+        }
+        <button type="button" class="btn-confirm" (click)="alertS.confirm()">
+          {{ t(alert.positiveTranslocoLabel || 'alerts.ok') }}
+        </button>
+      </div>
+
+    </div>
+  </div>
+}

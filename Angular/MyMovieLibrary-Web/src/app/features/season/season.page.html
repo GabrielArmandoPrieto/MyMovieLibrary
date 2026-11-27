@@ -1,0 +1,178 @@
+<ion-content [fullscreen]="true">
+  @if (season(); as currentSeason) {
+    <div class="season-detail-container">
+      <!-- HERO HEADER -->
+      <div class="hero-banner">
+        <div class="banner-overlay">
+          <div class="hero-content">
+            <div class="poster-wrapper">
+              @if (currentSeason.posterImgUrl) {
+                <img [src]="currentSeason.posterImgUrl" [alt]="currentSeason.title" (error)="onImgError($event)" />
+              } @else {
+                <div class="poster-placeholder">
+                  <ion-icon name="film-outline"></ion-icon>
+                </div>
+              }
+            </div>
+
+            <div class="main-info">
+              <span class="series-title-link" (click)="onNavigateToSeries(currentSeason.idTvSerie)">
+                {{ currentSeason.tvSerie }}
+              </span>
+              <h1 class="title">{{ currentSeason.title }}</h1>
+
+              <div class="meta-row">
+                @if (currentSeason.airDate) {
+                  <span class="meta-item">{{ languageS.formatDate(currentSeason.airDate) }}</span>
+                }
+                @if (currentSeason.episodes.length) {
+                  <span class="bullet">•</span>
+                  <span class="meta-item">{{ currentSeason.episodes.length }} {{ 'season.episodes' | transloco }}</span>
+                }
+              </div>
+
+              @if (currentSeason.overview) {
+                <div class="overview-section">
+                  <h3>{{ 'season.overview' | transloco }}</h3>
+                  <p>{{ currentSeason.overview }}</p>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAIN BODY CONTENT -->
+      <div class="content-body">
+        <div class="left-column">
+          <!-- LISTADO DE EPISODIOS -->
+          @if (currentSeason.episodes && currentSeason.episodes.length > 0) {
+            <section class="episodes-section">
+              <h2>{{ 'season.episodes_title' | transloco }}</h2>
+              <div class="episodes-list">
+                @for (ep of currentSeason.episodes; track ep.idTvSerieEpisode) {
+                  <div class="episode-card" (click)="onEpisodeClick(ep)">
+                    <div class="episode-img">
+                      @if (ep.episodeImgUrl) {
+                        <img [src]="ep.episodeImgUrl" [alt]="ep.title" loading="lazy" (error)="onImgError($event)" />
+                      } @else {
+                        <div class="poster-placeholder">
+                          <ion-icon name="tv-outline"></ion-icon>
+                        </div>
+                      }
+                    </div>
+                    <div class="episode-info">
+                      <div class="episode-header">
+                        <strong class="ep-number">E{{ ep.episode }}</strong>
+                        <strong class="ep-title">{{ ep.title }}</strong>
+                      </div>
+                      @if (ep.airDate || ep.runTime) {
+                        <div class="ep-meta">
+                          @if (ep.airDate) {
+                            <span>{{ languageS.formatDate(ep.airDate) }}</span>
+                          }
+                          @if (ep.airDate && ep.runTime) {
+                            <span>•</span>
+                          }
+                          @if (ep.runTime) {
+                            <span>{{ ep.runTime }}m</span>
+                          }
+                          @if (ep.bookmarks?.length) {
+                            <div class="ep-bookmarks-chips">
+                              <div class="bookmark-chip">
+                                <ion-icon name="bookmark"></ion-icon>
+                                <span>{{ ep.bookmarks!.length }} {{ 'commons.bookmarks' | transloco }}</span>
+                              </div>
+                            </div>
+                          }
+                        </div>
+                      }
+                      <p class="ep-overview">{{ ep.overview }}</p>
+                    </div>
+                  </div>
+                }
+              </div>
+            </section>
+          }
+        </div>
+
+        <!-- SIDEBAR DE UBICACIÓN Y BOOKMARKS -->
+        <div class="right-column sidebar">
+          @if (isOnEditMode() && seasonS.currentLanguage() !== 'en') {
+            <button class="btn-translate" [disabled]="isTranslating()" (click)="onTranslate()">
+              @if (!isTranslating()) {
+                <ion-icon name="language-outline"></ion-icon>
+                <span>{{ 'commons.btn_translate_from_en' | transloco }}</span>
+              }
+              @else {
+                <ion-spinner name="crescent"></ion-spinner>
+                <span>{{ 'commons.translating' | transloco }}</span>
+              }
+            </button>
+            <button class="btn-translate" [disabled]="isTranslating()" (click)="onTranslateEpisodes()">
+              @if (!isTranslating()) {
+                <ion-icon name="language-outline"></ion-icon>
+                <span>{{ 'commons.btn_translate_episodes_from_en' | transloco }}</span>
+              }
+              @else {
+                <ion-spinner name="crescent"></ion-spinner>
+                <span>{{ 'commons.translating' | transloco }}</span>
+              }
+            </button>
+          }
+
+          @if (currentSeason.directory) {
+            <div class="sidebar-block">
+              <div
+                class="location-chip directory"
+                (click)="onNavigateToDirectory(currentSeason.directory.idDirectory)"
+              >
+                <ion-icon name="folder-outline"></ion-icon>
+                <span>{{ currentSeason.directory.directory }}</span>
+              </div>
+            </div>
+          }
+
+          @if (currentSeason.cd) {
+            <div class="sidebar-block">
+              <div
+                class="location-chip cd"
+                (click)="onNavigateToCd(currentSeason.cd.idCd)"
+              >
+                <ion-icon name="disc-outline"></ion-icon>
+                <span>{{ currentSeason.cd.cd }}</span>
+              </div>
+            </div>
+          }
+
+          @if (isOnEditMode()) {
+            <div class="sidebar-block">
+              <app-bookmarks-dropdown
+                [multiple]="true"
+                [ngModel]="currentSeason.bookmarks ?? []"
+                (debounceChange)="onBookmarksChanged($event)"
+              >
+              </app-bookmarks-dropdown>
+            </div>
+          } @else if (currentSeason.bookmarks?.length) {
+            <div class="sidebar-block">
+              <div class="tags-list">
+                @for (b of currentSeason.bookmarks; track b.idBookmark) {
+                  <app-bookmark-item [label]="b.bookmark" [removable]="false" />
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (showScrollTop()) {
+    <ion-fab slot="fixed" vertical="bottom" horizontal="end" class="scroll-top-fab">
+      <ion-fab-button (click)="scrollToTop()" size="small" color="primary">
+        <ion-icon name="arrow-up-outline"></ion-icon>
+      </ion-fab-button>
+    </ion-fab>
+  }
+</ion-content>

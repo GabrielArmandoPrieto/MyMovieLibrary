@@ -1,0 +1,146 @@
+<ion-header class="directory-explorer-container ion-no-border">
+  <ng-content *transloco="let t; prefix: 'directory'">
+    <div class="explorer-header header">
+      <div class="navigation-toolbar">
+        <!-- Barra de ruta simulada tipo Windows -->
+        <div class="breadcrumb-bar" [class.disabled]="submitting()">
+          <ion-icon name="folder-open-outline" class="folder-icon-bar"></ion-icon>
+          <span class="path-text">
+            <span (click)="goToRoot()">{{ t('root') }}</span>
+            @if (!directoryS.displayRootDirectory()) {
+              @for (c of crumbs(); track `crumb_${c.idDirectory}`) {
+                > <span (click)="goToDetail(c)">{{ c.directory }}</span>
+              }
+            }
+          </span>
+        </div>
+      </div>
+    </div>
+  </ng-content>
+</ion-header>
+<ion-content class="directory-explorer-container">
+  <ng-content *transloco="let t; prefix: 'directory'">
+    <!-- Encabezado con barra de navegación (Breadcrumb) y botones de acción -->
+    <div class="explorer-header">
+      @if (editModeS.isOnEditMode()) {
+        <app-bookmarks-dropdown
+          name="bookmarks"
+          [ngModel]="bookmarks()"
+          [disabled]="submitting()"
+          (ngModelChange)="setBookmark($event)">
+        </app-bookmarks-dropdown>
+        <div class="header-actions">
+          <button type="button" class="btn-action small" [disabled]="submitting()" (click)="addItems()">
+            <ion-icon name="add-circle-outline"></ion-icon>
+            {{ t('add') }}
+          </button>
+
+          <button type="button" class="btn-cancel small" [disabled]="!currentItemsContainMedia() || submitting()" (click)="removeItems()">
+            <ion-icon name="remove-circle-outline"></ion-icon>
+            {{ t('remove') }}
+          </button>
+
+          <button type="button" class="btn-action small" (click)="addNewFolder()" [disabled]="submitting()">
+            <ion-icon name="add-outline"></ion-icon>
+            {{ t('add_folder') }}
+          </button>
+          <button type="button" class="btn-cancel small" [disabled]="submitting() || !selectedDirectoryId()" (click)="deleteFolder()">
+            <ion-icon name="remove-circle-outline"></ion-icon>
+            {{ t('remove_folder') }}
+          </button>
+          <button type="button" class="btn-action small" [disabled]="!selectedDirectoryId() || submitting()" (click)="editFolder()">
+            <ion-icon name="create-outline"></ion-icon>
+            {{ t('edit_folder') }}
+          </button>
+          <button type="button" class="btn-action small" [disabled]="!selectedDirectoryId() || submitting()" (click)="cutFolder()">
+            <ion-icon name="cut-outline"></ion-icon>
+            {{ t('cut_folder') }}
+          </button>
+          <button type="button" class="btn-action small" [disabled]="submitting() || !canPaste()" (click)="pasteFolder()">
+            <ion-icon name="clipboard-outline"></ion-icon>
+            {{ t('paste_folder') }}
+          </button>
+        </div>
+      }
+      @else {
+        @if (directoryS.directoryInfo()?.bookmarks?.length) {
+          <div class="read-only-bookmarks-container">
+            @for (b of directoryS.directoryInfo()?.bookmarks; track b.idBookmark) {
+              <app-bookmark-item
+                [label]="(b.bookmark || b.notes)!"
+                [removable]="false">
+              </app-bookmark-item>
+            }
+          </div>
+        }
+      }
+    </div>
+
+    <!-- Vista limpia de elementos (con botón flotante de cambio de vista) -->
+     <fieldset [disabled]="submitting()" class="explorer-fieldset">
+       <div class="view-mode-toggle">
+         <button
+           type="button"
+           class="toggle-btn"
+           [class.active]="navigationS.viewModeDirectory() === 'list'"
+           (click)="setViewMode('list')"
+           title="Vista Lista">
+           <ion-icon name="list-outline"></ion-icon>
+         </button>
+         <button
+           type="button"
+           class="toggle-btn"
+           [class.active]="navigationS.viewModeDirectory() === 'grid'"
+           (click)="setViewMode('grid')"
+           title="Vista Cuadrícula">
+           <ion-icon name="grid-outline"></ion-icon>
+         </button>
+       </div>
+
+       <div class="explorer-list" [class.grid-view]="navigationS.viewModeDirectory() === 'grid'">
+         @if (directoryS.displayRootDirectory()) {
+           @for (item of directoryS.rootDirectories()!; track `root_${item.idDirectory}`) {
+             <div class="explorer-row" (click)="goToDetail(item)">
+               @if (editModeS.isOnEditMode()) {
+                 <div class="radio-selector" (click)="selectDirectory(item.idDirectory, $event)">
+                   <input type="radio"
+                          name="directorySelection"
+                          [checked]="selectedDirectoryId() === item.idDirectory" />
+                 </div>
+               }
+               <ion-icon class="folder" name="folder"></ion-icon>
+               <span class="item-name">{{ item.directory }}</span>
+             </div>
+           }
+         }
+         @else {
+           @for (item of currentItems(); track `${item.type}_${item.id}`) {
+             <div class="explorer-row" (click)="goToDetail(item)">
+               @if (editModeS.isOnEditMode() && isFolder(item)) {
+                 <div class="radio-selector" (click)="selectDirectory(item.id, $event)">
+                   <input type="radio"
+                          name="directorySelection"
+                          [checked]="selectedDirectoryId() === item.id" />
+                 </div>
+               }
+
+                @if (navigationS.viewModeDirectory() === 'grid' && item.url) {
+                  <div class="thumbnail-wrapper">
+                    <img [src]="item.url" [alt]="item.title" class="thumbnail-img" />
+                  </div>
+                }
+                @else {
+                  <ion-icon [name]="getItemIcon(item)"
+                            [class.folder]="isFolder(item)"
+                            [class.movie]="isMovie(item)"
+                            [class.episode]="isEpisode(item)">
+                  </ion-icon>
+                }
+               <span class="item-name">{{ item.title }}</span>
+             </div>
+           }
+         }
+       </div>
+     </fieldset>
+  </ng-content>
+</ion-content>

@@ -1,0 +1,40 @@
+:host {
+  display: inline-block;
+}
+
+.bookmark-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background-color: #dfb84f;
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  user-select: none;
+
+  .bookmark-icon {
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .bookmark-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .btn-remove {
+    font-size: 0.75rem;
+    cursor: pointer;
+    opacity: 0.8;
+    margin-left: 2px;
+    transition: opacity 0.15s ease;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+}

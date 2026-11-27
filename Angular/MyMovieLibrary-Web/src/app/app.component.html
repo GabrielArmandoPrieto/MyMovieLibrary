@@ -1,0 +1,151 @@
+<ion-app>
+  <div class="app-root-container">
+
+    <!-- Sidebar (Desktop) -->
+    <aside class="app-sidebar" *transloco="let t; prefix: 'menu'">
+      <div class="sidebar-brand" *transloco="let tCommon; prefix: 'common'">
+        <!-- Double click ONLY for Desktop -->
+        <div class="brand-top-row" (dblclick)="toggleEditMode()" title="Doble clic para cambiar Modo Edición">
+          <div class="desktop-logo">
+            <img src="assets/logo.svg" alt="MyMovieLibrary Logo" class="desktop-logo-img" />
+          </div>
+          <span class="brand-title">MyMovieLibrary</span>
+
+          <!-- Pencil indicator next to Desktop Title -->
+          @if (editModeS.isOnEditMode()) {
+            <ion-icon name="create" class="desktop-edit-icon"></ion-icon>
+          }
+        </div>
+
+        @if (authS.isAuthenticated) {
+          <div class="sidebar-user-welcome">
+            {{ tCommon('welcome', { name: userName }) }}
+          </div>
+        }
+      </div>
+
+      @if (authS.isAuthenticated) {
+        <nav class="sidebar-links">
+          <a href="#" (click)="navigateToLastDirectoryVisited($event)" [class.active]="router.url.includes('directories')">
+            <ion-icon name="folder-outline"></ion-icon>
+            <span>{{ t('directories') }}</span>
+          </a>
+          <a href="#" (click)="navigateTo('/bookmarks', $event)" [class.active]="router.url.includes('bookmarks')">
+            <ion-icon name="bookmark-outline"></ion-icon>
+            <span>{{ t('bookmarks') }}</span>
+          </a>
+          <a href="#" (click)="navigateToLastCDVisited($event)" [class.active]="router.url.includes('cds')">
+            <ion-icon name="disc-outline"></ion-icon>
+            <span>{{ t('cds') }}</span>
+          </a>
+          <!-- <a href="#" (click)="navigateTo('/tasks', $event)" [class.active]="router.url.includes('tasks')">
+            <ion-icon name="list-outline"></ion-icon>
+            <span>{{ t('tasks') }}</span>
+          </a> -->
+          <a href="#" (click)="navigateTo('/search', $event)" [class.active]="router.url.includes('search')">
+            <ion-icon name="search-outline"></ion-icon>
+            <span>{{ t('search') }}</span>
+          </a>
+        </nav>
+      }
+    </aside>
+
+    <!-- Right Content Pane (Header + Viewport) -->
+    <div class="app-content-pane" *transloco="let t; prefix: 'common'">
+      <header class="app-top-header">
+        <div class="header-left">
+          <!-- Rapid Tap Handler ONLY for Mobile -->
+          <div class="brand-logo-wrapper mobile-only-logo" (click)="handleMobileTap()">
+            <div class="brand-top-row">
+              <div class="header-logo">
+                <img src="assets/logo.svg" alt="MyMovieLibrary Logo" class="desktop-logo-img" />
+              </div>
+
+              <!-- Pencil indicator next to Mobile Logo -->
+              @if (editModeS.isOnEditMode()) {
+                <ion-icon name="create" class="mobile-edit-icon"></ion-icon>
+              }
+            </div>
+
+            @if (authS.isAuthenticated) {
+              <div class="mobile-user-welcome">
+                {{ t('welcome', { name: userName }) }}
+              </div>
+            }
+          </div>
+
+          <div class="header-status">
+            <app-media-queue-active-task />
+          </div>
+        </div>
+
+        <!-- Language and Login/Logout section -->
+        <div class="header-actions">
+          <button class="lang-badge-btn" (click)="languageService.setLanguage(languageService.getCurrentLanguage() === 'es' ? 'en' : 'es')">
+            {{ (languageService.currentLang$ | async) | uppercase }}
+          </button>
+
+          @if (authS.isAuthenticated) {
+            <button class="header-logout-btn" (click)="authS.logout()">
+              {{ t('logout') }}
+            </button>
+          } @else {
+            <button type="button" class="header-login-btn">
+              {{ t('login') }}
+            </button>
+          }
+        </div>
+
+        @if (loadingService.isLoading()) {
+          <ion-progress-bar type="indeterminate" class="header-progress-bar" />
+        }
+      </header>
+
+      <main class="app-router-viewport">
+        <ion-router-outlet [animated]="false"></ion-router-outlet>
+      </main>
+    </div>
+
+    <!-- Mobile Floating Dock Footer -->
+    @if (authS.isAuthenticated) {
+      <footer class="app-mobile-footer" *transloco="let t; prefix: 'menu'">
+        <div class="slack-dock-container">
+          <nav class="mobile-nav-links">
+            <a href="#" (click)="navigateToLastDirectoryVisited($event)" [class.active]="router.url.includes('directories')">
+              <div class="nav-icon-wrapper">
+                <ion-icon name="folder-outline"></ion-icon>
+              </div>
+              <span>{{ t('directories') }}</span>
+            </a>
+            <a href="#" (click)="navigateTo('/bookmarks', $event)" [class.active]="router.url.includes('bookmarks')">
+              <div class="nav-icon-wrapper">
+                <ion-icon name="bookmark-outline"></ion-icon>
+              </div>
+              <span>{{ t('bookmarks') }}</span>
+            </a>
+            <a href="#" (click)="navigateToLastCDVisited($event)" [class.active]="router.url.includes('cds')">
+              <div class="nav-icon-wrapper">
+                <ion-icon name="disc-outline"></ion-icon>
+              </div>
+              <span>{{ t('cds') }}</span>
+            </a>
+            <!-- <a href="#" (click)="navigateTo('/tasks', $event)" [class.active]="router.url.includes('tasks')">
+              <div class="nav-icon-wrapper">
+                <ion-icon name="list-outline"></ion-icon>
+              </div>
+              <span>{{ t('tasks') }}</span>
+            </a> -->
+          </nav>
+        </div>
+
+        <a href="#" (click)="navigateTo('/search', $event)" class="slack-action-btn" [class.active]="router.url.includes('search')">
+          <ion-icon name="search-outline"></ion-icon>
+        </a>
+      </footer>
+    }
+  </div>
+  <app-custom-alert />
+  <app-input-modal />
+  <app-summary-modal />
+  <app-add-media-modal />
+</ion-app>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+  <defs>
+    <clipPath id="squircle-clip">
+      <path d="M 50,5 C 80,5 95,20 95,50 C 95,80 80,95 50,95 C 20,95 5,80 5,50 C 5,20 20,5 50,5 Z" />
+    </clipPath>
+    <clipPath id="play-clip">
+      <path d="M 40,32 C 37,30 33,32 33,36 L 33,64 C 33,68 37,70 40,68 L 68,54 C 71,52 71,48 68,46 Z" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#squircle-clip)">
+    <rect x="0" y="0" width="50" height="100" fill="#FF3B5C" />
+    <rect x="50" y="0" width="50" height="100" fill="#E50914" />
+  </g>
+
+  <g clip-path="url(#play-clip)">
+    <rect x="0" y="0" width="50" height="100" fill="#FFFFFF" />
+    <rect x="50" y="0" width="50" height="100" fill="#FFD1DC" />
+  </g>
+</svg>

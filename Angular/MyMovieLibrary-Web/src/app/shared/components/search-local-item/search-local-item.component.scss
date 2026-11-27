@@ -1,0 +1,193 @@
+:host {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.local-item-card {
+  display: flex;
+  background-color: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #4f46e5;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  .poster-container {
+    position: relative;
+    width: 120px;
+    min-width: 120px;
+    background-color: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .no-poster {
+      font-size: 2.2rem;
+      color: #94a3b8;
+    }
+
+    .media-type-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+  }
+
+  .item-details {
+    flex: 1;
+    min-width: 0;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.5rem;
+
+    .header-section {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+
+      .title-wrapper {
+        .item-title {
+          margin: 0;
+          font-size: 1.1rem;
+          font-weight: 600;
+          color: #0f172a;
+          line-height: 1.35;
+
+          .release-year {
+            font-weight: 400;
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-left: 0.25rem;
+          }
+        }
+      }
+
+      .single-action-wrapper {
+        display: flex;
+        align-items: center;
+        margin-top: 2px;
+
+        .btn-action {
+          height: 28px;
+          padding: 0 12px;
+          border-radius: 6px;
+          font-size: 0.78rem;
+          font-weight: 600;
+          background-color: #2563eb;
+          color: #ffffff;
+          border: none;
+          cursor: pointer;
+          transition: background-color 0.15s ease;
+
+          &:hover {
+            background-color: #1d4ed8;
+          }
+        }
+      }
+
+      .title-edit-container {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+
+        .title-textarea {
+          width: 100%;
+          min-height: 2.8rem;
+          padding: 6px 10px;
+          border-radius: 8px;
+          border: 1px solid #cbd5e1;
+          font-size: 0.95rem;
+          font-weight: 500;
+          color: #0f172a;
+          font-family: inherit;
+          resize: none;
+          box-sizing: border-box;
+          outline: none;
+          transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+          &:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+          }
+        }
+
+        .inline-edit-actions {
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+          gap: 6px;
+
+          button {
+            height: 30px;
+            padding: 0 12px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+            box-sizing: border-box;
+
+            &.btn-cancel {
+              background-color: #ffffff;
+              color: #374151;
+              border: 1px solid #d1d5db;
+
+              &:hover {
+                background-color: #f3f4f6;
+                color: #111827;
+              }
+            }
+
+            &.btn-submit {
+              background-color: #059669;
+              color: #ffffff;
+              border: none;
+              box-shadow: 0 1px 3px rgba(5, 150, 105, 0.2);
+
+              &:hover {
+                background-color: #047857;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .overview-text {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #475569;
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .actions-section {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-top: 0.25rem;
+    }
+  }
+}

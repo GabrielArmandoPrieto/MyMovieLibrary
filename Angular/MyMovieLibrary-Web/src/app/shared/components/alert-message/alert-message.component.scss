@@ -1,0 +1,49 @@
+.alert-box {
+  margin-top: 16px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+
+  p {
+    margin: 0;
+    font-size: 0.85rem;
+    text-align: center;
+    font-weight: 500;
+  }
+
+  /* Variante Error (Roja) */
+  &.error {
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    p {
+      color: #dc2626;
+    }
+  }
+
+  /* Variante Éxito (Verde) */
+  &.success {
+    background-color: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    p {
+      color: #16a34a;
+    }
+  }
+
+  /* Variante Advertencia (Amarilla) */
+  &.warning {
+    background-color: #fefce8;
+    border: 1px solid #fef08a;
+    p {
+      color: #ca8a04;
+    }
+  }
+
+  /* Variante Info (Azul) */
+  &.info {
+    background-color: #eff6ff;
+    border: 1px solid #bfdbfe;
+    p {
+      color: #2563eb;
+    }
+  }
+}

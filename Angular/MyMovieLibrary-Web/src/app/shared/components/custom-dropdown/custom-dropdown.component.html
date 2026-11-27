@@ -1,0 +1,35 @@
+<div class="custom-dropdown-container">
+  @if (header()) {
+    <label class="dropdown-header">{{ header() }}</label>
+  }
+
+  <div class="select-wrapper">
+    <ng-select
+      [items]="items()"
+      [bindLabel]="bindLabel()"
+      [bindValue]="bindValue()!"
+      [multiple]="multiple()"
+      [loading]="loading()"
+      [compareWith]="compareWith()"
+      [placeholder]="placeholder()"
+      [ngModel]="value()"
+      (ngModelChange)="onModelChange($event)"
+      [disabled]="submitting()"
+      (blur)="onBlur()"
+      class="custom-ng-select"
+    >
+      @if (optionTemplate()) {
+        <ng-template ng-option-tmp let-item="item" let-index="index" let-searchTerm="searchTerm">
+          <ng-container *ngTemplateOutlet="optionTemplate()!; context: { $implicit: item, index: index, searchTerm: searchTerm }">
+          </ng-container>
+        </ng-template>
+      }
+      @if (labelTemplate()) {
+        <ng-template ng-label-tmp let-item="item" let-clear="clear">
+          <ng-container *ngTemplateOutlet="labelTemplate()!; context: { $implicit: item, clear: clear }">
+          </ng-container>
+        </ng-template>
+      }
+    </ng-select>
+  </div>
+</div>

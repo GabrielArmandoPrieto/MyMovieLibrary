@@ -1,0 +1,206 @@
+<ion-content [fullscreen]="true" [scrollEvents]="true" (ionScroll)="onScroll($event)">
+  @if (person(); as currentPerson) {
+    <div class="person-detail-container">
+      @if (!showFullCredits()) {
+        <!-- HERO BANNER -->
+        <div class="hero-banner">
+          <div class="banner-overlay">
+            <div class="hero-content">
+              <div class="avatar-wrapper">
+                @if (currentPerson.profileImgUrl) {
+                  <img [src]="currentPerson.profileImgUrl" [alt]="currentPerson.name" (error)="onImgError($event)" />
+                }
+                <div class="avatar-placeholder">
+                  <ion-icon name="person-outline"></ion-icon>
+                </div>
+              </div>
+
+              <div class="main-info">
+                <h1 class="title">{{ currentPerson.name }}</h1>
+
+                <div class="meta-row">
+                  @if (currentPerson.department) {
+                    <span class="meta-item">{{ currentPerson.department }}</span>
+                  }
+                  @if (currentPerson.department && currentPerson.birthday) {
+                    <span class="bullet">•</span>
+                  }
+                  @if (currentPerson.birthday) {
+                    <span class="meta-item">🎂 {{ languageS.formatDate(currentPerson.birthday) }}</span>
+                  }
+                  @if (currentPerson.deathday) {
+                    <span class="bullet">•</span>
+                    <span class="meta-item">✝️ {{ languageS.formatDate(currentPerson.deathday) }}</span>
+                  }
+                </div>
+
+                <div class="external-links">
+                  @if (currentPerson.imdbUrl) {
+                    <a [href]="currentPerson.imdbUrl" target="_blank" rel="noopener" class="badge-link imdb">IMDb</a>
+                  }
+                  @if (currentPerson.tmdbUrl) {
+                    <a [href]="currentPerson.tmdbUrl" target="_blank" rel="noopener" class="badge-link tmdb">TMDb</a>
+                  }
+                </div>
+
+                @if (currentPerson.biography) {
+                  <div class="overview-section">
+                    <h3>{{ 'media.overview' | transloco }}</h3>
+                    <p>{{ currentPerson.biography }}</p>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MAIN BODY -->
+        <div class="content-body">
+          <div class="left-column">
+            <div class="productions-section">
+              <div class="section-header">
+                <h3>{{ 'person.top_productions' | transloco }}</h3>
+              </div>
+
+              <div class="productions-carousel">
+                @for (prod of top10Productions(); track prod.id + '_' + prod.title) {
+                  <div class="prod-card" (click)="onMediaClick(prod)">
+                    <div class="poster-wrapper">
+                      @if (prod.imgUrl) {
+                        <img [src]="prod.imgUrl" [alt]="prod.title" loading="lazy" (error)="onImgError($event)" />
+                      }
+                      <div class="placeholder-poster">
+                        <ion-icon name="film-outline"></ion-icon>
+                      </div>
+                    </div>
+                    <div class="prod-info">
+                      <strong class="title">{{ prod.title }}</strong>
+                      @if (prod.character) {
+                        <span class="role">{{ prod.character }}</span>
+                      }
+                      @if (prod.date) {
+                        <span class="date">{{ languageS.formatDate(prod.date) }}</span>
+                      }
+                    </div>
+                  </div>
+                }
+              </div>
+
+              <div class="full-credits-link">
+                <button type="button" class="btn-link" (click)="toggleFullCredits(true)">
+                  {{ 'person.full_credits' | transloco }} →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SIDEBAR -->
+          <div class="right-column sidebar">
+            @if (currentPerson.placeOfBirth) {
+              <div class="sidebar-block">
+                <strong>{{ 'person.place_of_birth' | transloco }}</strong>
+                <span>{{ currentPerson.placeOfBirth }}</span>
+              </div>
+            }
+
+            @if (currentPerson.popularity !== null && currentPerson.popularity !== undefined) {
+              <div class="sidebar-block">
+                <strong>{{ 'person.popularity' | transloco }}</strong>
+                <span>{{ currentPerson.popularity | number:'1.1-2' }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      } @else {
+        <!-- VISTA EXTENDIDA -->
+        <div class="full-credits-container">
+          <div class="full-credits-header">
+            <button type="button" class="btn-back" (click)="toggleFullCredits(false)">
+              ← {{ 'commons.back' | transloco }}
+            </button>
+            <h2>{{ currentPerson.name }} - {{ 'person.full_credits' | transloco }}</h2>
+          </div>
+
+          <div class="columns-wrapper">
+            <div class="acting-column">
+              <h3>{{ 'person.acting' | transloco }} <span class="count">({{ allActingItems().length }})</span></h3>
+
+              @for (group of normalizedActingGroups(); track group.year) {
+                <div class="year-group">
+                  <h4 class="group-title">{{ group.year > 0 ? group.year : 'N/A' }}</h4>
+                  <div class="media-list">
+                    @for (item of group.items; track item.id + '_' + item.title) {
+                      <div class="media-row" (click)="onMediaClick(item)">
+                        <div class="poster">
+                          @if (item.imgUrl) {
+                            <img [src]="item.imgUrl" [alt]="item.title" loading="lazy" (error)="onImgError($event)" />
+                          }
+                          <div class="poster-placeholder">
+                            <ion-icon name="film-outline"></ion-icon>
+                          </div>
+                        </div>
+                        <div class="details">
+                          <strong class="title">{{ item.title }}</strong>
+                          @if (item.serie) {
+                            <span class="serie">{{ item.serie }}</span>
+                          }
+                          @if (item.character) {
+                            <span class="role">{{ item.character }}</span>
+                          }
+                          @if (item.date) {
+                            <span class="role">{{ languageS.formatDate(item.date, 'short') }}</span>
+                          }
+                        </div>
+                      </div>
+                    }
+                  </div>
+                </div>
+              }
+            </div>
+
+            <div class="crew-column">
+              <h3>{{ 'person.crew' | transloco }}</h3>
+
+              @for (group of normalizedDepartmentGroups(); track group.department) {
+                <div class="department-group">
+                  <h4 class="group-title">{{ group.department }}</h4>
+                  <div class="media-list">
+                    @for (item of group.items; track item.id + '_' + item.title) {
+                      <div class="media-row" (click)="onMediaClick(item)">
+                        <div class="poster">
+                          @if (item.imgUrl) {
+                            <img [src]="item.imgUrl" [alt]="item.title" loading="lazy" (error)="onImgError($event)" />
+                          }
+                          <div class="poster-placeholder">
+                            <ion-icon name="film-outline"></ion-icon>
+                          </div>
+                        </div>
+                        <div class="details">
+                          <strong class="title">{{ item.title }}</strong>
+                          @if (item.department) {
+                            <span class="role">{{ item.department }}</span>
+                          }
+                          @if (item.date) {
+                            <span class="role">{{ languageS.formatDate(item.date ) }}</span>
+                          }
+                        </div>
+                      </div>
+                    }
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  @if (showScrollTop()) {
+    <ion-fab slot="fixed" vertical="bottom" horizontal="end" class="scroll-top-fab">
+      <ion-fab-button (click)="scrollToTop()" size="small" color="primary">
+        <ion-icon name="arrow-up-outline"></ion-icon>
+      </ion-fab-button>
+    </ion-fab>
+  }
+</ion-content>

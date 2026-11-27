@@ -1,0 +1,257 @@
+{
+  "commons": {
+    "edit_mode": "Edit Mode",
+    "details": "Details",
+    "dir": "Dir",
+    "cd": "Cd",
+    "bookmarks": "Bookmark(s)",
+    "cancel": "Cancel",
+    "save": "Save",
+    "submit": "Submit",
+    "confirm": "Accept",
+    "remove": "Remove",
+    "add": "Add",
+    "back": "Back",
+    "media_types": {
+      "movie": "Movie",
+      "tv": "Serie",
+      "tvSeason": "Season",
+      "tvEpisode": "Episode",
+      "castAndCrew": "Cast & Crew"
+    }
+  },
+  "login": {
+    "title": "MyMovieLibrary",
+    "subtitle": "Enter your credentials to access",
+    "label_username": "Username",
+    "placeholder_username": "Enter username",
+    "label_password": "Password",
+    "placeholder_password": "Enter password",
+    "submit": "Sign In",
+    "submitting": "Processing...",
+    "InvalidUserPassword": "Invalid username or password.",
+    "TooManyTries": "Maximum of 3 attempts exceeded. Account is locked for 12 hours.",
+    "Inactive": "Your account is inactive. Please contact the administrator.",
+    "Error": "An unexpected error occurred while processing your request."
+  },
+  "alerts": {
+    "error": "Error",
+    "ok": "Ok",
+    "cancel": "Cancel",
+    "session_expired_title": "Session Expired",
+    "session_expired_message": "Your session has expired for security reasons. Please log in again.",
+    "error_title": "Error",
+    "unknown_error": "Unknown Error",
+    "search": {
+      "CriteriaCannotBeEmpty": "You must enter a search term.",
+      "CriteriaMustBe4CharsLong": "The search term must be at least 3 characters long.",
+      "Error": "An error occurred while processing your search. Please try again."
+    },
+    "search_crawl": {
+      "ShortCriteriaLength": "Short Criteria Length",
+      "EmptyCriteriaInput": "Empty Criteria Input",
+      "Error": "Error",
+      "NoItems": "No Items Found"
+    },
+    "edit_mode": {
+      "confirm_turn_off_title": "Disable Edit Mode",
+      "confirm_turn_off_message": "You have unsaved changes in bulk edit. Disabling edit mode will discard all your progress.",
+      "confirm_lang_change_title": "Change Language",
+      "confirm_lang_change_message": "You have unsaved changes in bulk edit. Changing the language will discard all your progress.",
+      "search_change_title": "Perform New Search",
+      "search_change_message": "You have unsaved changes in bulk title editing. Performing a new search will discard all your progress."
+    },
+    "updatable_fields": {
+      "Error": "An error occurred while fetching editable fields.",
+      "Empty": "No editable fields were found for this item.",
+      "InvalidOperation": "The requested operation is invalid."
+    },
+    "DirectoryResults": {
+      "Success": "Operation completed successfully",
+      "Error": "An unexpected error occurred",
+      "Empty": "No data found",
+      "NotExist": "The Media does not exist",
+      "AlreadyExist": "The Media already exists",
+      "NeedsConfirmation_title": "Confirmation Required",
+      "NeedsConfirmation": "The operation requires confirmation",
+      "InvalidOperation": "Invalid operation",
+      "DestinationFolderIsASubfolder": "Cannot move a directory into one of its own subfolders"
+    },
+    "enqueue": {
+      "IdRequired": "The content identifier is required.",
+      "Wait24HoursToTryAgain": "This content was recently processed. Please wait 24 hours before trying again.",
+      "AlreadyPosted": "This content is already in the queue waiting to be processed."
+    },
+    "CDResults": {
+      "Error": "An error occurred while processing the CD request.",
+      "Empty": "The CD contains no items.",
+      "NotExist": "The specified CD does not exist.",
+      "AlreadyExist": "The item is already added to this CD.",
+      "NeedsConfirmation": "This action requires prior confirmation.",
+      "InvalidOperation": "Invalid operation for this CD.",
+      "NeedsConfirmation_title": "Confirm action"
+    },
+    "BookmarkResults": {
+      "Error": "An error occurred while processing the bookmark.",
+      "Empty": "The bookmark name cannot be empty.",
+      "NotExist": "The selected bookmark does not exist.",
+      "AlreadyExist": "A bookmark with this name already exists.",
+      "NeedsConfirmation": "This bookmark is associated with folders or contents. Do you want to delete it anyway?",
+      "NeedsConfirmation_title": "Confirm Deletion",
+      "canCreateOnlyOnEN": "Bookmarks can only be created when the application language is set to English."
+    },
+    "detailsResults": {
+      "Error": "An error occurred while loading the details.",
+      "NotExist": "The requested item was not found."
+    },
+    "automaticTranslation": {
+      "ModelDeprecatedOrNotFound": "The translation model is deprecated or could not be found.",
+      "ServiceUnavailable": "The translation service is currently unavailable. Please try again later.",
+      "Error": "An unexpected error occurred while processing the automatic translation.",
+      "CantTranslateFromEn": "Cannot translate when the target language is the base language (English)."
+    },
+    "bulk_update_error": "Failed to update all selected media items"
+  },
+  "inputs": {
+    "new_folder_title": "New Folder",
+    "new_folder_placeholder": "Folder name",
+    "edit_folder_title": "Edit Folder",
+    "edit_folder_placeholder": "Folder name",
+    "new_cd_title": "New CD",
+    "new_cd_placeholder": "Example: A1",
+    "edit_cd_title": "Edit CD",
+    "edit_cd_placeholder": "Example: A1"
+  },
+  "menu": {
+    "directories": "Directories",
+    "bookmarks": "Bookmarks",
+    "cds": "CDs",
+    "tasks": "Tasks",
+    "search": "Search"
+  },
+  "common": {
+    "welcome": "Welcome {{name}}",
+    "status_idle": "System Idle",
+    "logout": "Logout",
+    "login": "Login"
+  },
+  "home": {
+    "title": "My Movie Library",
+    "welcome": "Welcome to your personal collection!",
+    "test": {
+      "title": "English"
+    }
+  },
+  "search": {
+    "scope_crawl": "Crawl",
+    "scope_library": "Library",
+    "scope_bookmarks": "Bookmarks",
+    "title": "Media Search",
+    "subtitle": "Find movies, series, and content in your library",
+    "placeholder_default": "Search by title, director, or keyword...",
+    "placeholder_add_mode": "Search content to add to this folder...",
+    "btn_search": "Search",
+    "btn_clear": "Clear",
+    "btn_add": "Add",
+    "btn_added": "Added",
+    "label_results": "Search Results",
+    "no_results": "No results found for your search.",
+    "loading": "Searching library...",
+    "error_search": "An error occurred while performing the search. Please try again.",
+    "label_filter_by": "Types",
+    "media_all": "All",
+    "media_movie": "Movies",
+    "media_tv_series": "Series",
+    "media_tv_season": "Seasons",
+    "media_tv_episode": "Episodes",
+    "media_cast_crew": "Cast & Crew",
+    "button_update_fields": "Update Titles"
+  },
+  "bookmarks_dropdown": {
+    "placeholder": "Select bookmarks to search for..."
+  },
+  "search_crawl": {
+    "btn_crawl": "Crawl",
+    "btn_detail": "Details",
+    "already_in_db": "In Library"
+  },
+  "PROCESSING_TASK_MEDIA_STEP": {
+    "0": "Starting...",
+    "1": "Processing metadata and credits...",
+    "2": "Syncing seasons...",
+    "3": "Syncing episodes...",
+    "4": "Downloading images and assets..."
+  },
+  "directory": {
+    "root": "Root",
+    "add": "Media",
+    "remove": "Media",
+    "add_folder": "Folder",
+    "remove_folder": "Folder",
+    "edit_folder": "Folder",
+    "delete_confirm_title": "Delete directory",
+    "delete_confirm_message": "Are you sure you want to delete this directory? This action cannot be undone and all of its contents will be removed.",
+    "cut_folder": "Folder",
+    "paste_folder": "Folder",
+    "summary_title": "Directory Contents",
+    "add_media_title": "Add Content to Directory"
+  },
+  "cd": {
+    "summary_title": "CD Contents",
+    "add_media_title": "Add Content to CD",
+    "root": "CDs",
+    "add_cd": "CD",
+    "edit_cd": "CD",
+    "remove_cd": "CD",
+    "add": "Media",
+    "remove": "Media"
+  },
+  "bookmarks": {
+    "title": "Bookmarks",
+    "new": "New",
+    "save": "Save",
+    "delete": "Delete",
+    "name_label": "Bookmark Name",
+    "name_placeholder": "Enter bookmark name...",
+    "notes_label": "Notes / Description",
+    "notes_placeholder": "Enter additional notes...",
+    "no_notes": "No additional notes",
+    "select_prompt": "Select a bookmark to view its details"
+  },
+  "media": {
+    "top_cast": "Top Billed Cast",
+    "full_cast_crew_link": "Full Cast & Crew",
+    "overview": "Overview",
+    "budget": "Budget",
+    "revenue": "Revenue",
+    "cd": "CD",
+    "directory": "Directory",
+    "bookmarks": "Bookmarks",
+    "cast": "Cast",
+    "crew": "Crew"
+  },
+  "person": {
+    "top_productions": "Known For",
+    "full_credits": "Full Credits",
+    "place_of_birth": "Place of Birth",
+    "popularity": "Popularity",
+    "acting": "Acting",
+    "crew": "Crew"
+  },
+  "series": {
+    "overview": "Overview",
+    "seasons": "Seasons",
+    "episodes": "Episodes",
+    "seasons_title": "Seasons",
+    "download_episode_guide": "Download episode guide"
+  },
+  "season": {
+    "overview": "Overview",
+    "episodes": "Episodes",
+    "episodes_title": "Season Episodes"
+  },
+  "episode": {
+    "overview": "Overview",
+    "season": "Season"
+  }
+}

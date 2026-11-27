@@ -1,0 +1,137 @@
+<div class="local-item-card" *transloco="let t">
+  <!-- Poster / Image Section -->
+  <div class="poster-container">
+    @if (item.imgUrl && !hasImageError) {
+      <img
+        [src]="item.imgUrl"
+        [alt]="item.title"
+        (error)="onImgError()" />
+    } @else {
+      <div class="no-poster">
+        <ion-icon [name]="fallbackIcon"></ion-icon>
+      </div>
+    }
+
+    <ion-badge class="media-type-badge" [color]="isMovie ? 'primary' : 'tertiary'">
+      {{ translocoMediaType | transloco }}
+    </ion-badge>
+  </div>
+
+  <!-- Main Content Details -->
+  <div class="item-details">
+    <div class="header-section">
+      @if (!isEditMode) {
+        <div class="title-wrapper">
+          <h3 class="item-title">
+            {{ item.title }}
+            @if (releaseYear) {
+              <span class="release-year">({{ releaseYear }})</span>
+            }
+          </h3>
+        </div>
+        @if (canUpdateTitle()) {
+          <div class="single-action-wrapper">
+            <button type="button" class="btn-action small" [disabled]="submitting()" (click)="requestUpdateFields()">
+              {{ t('search.button_update_fields') }}
+            </button>
+          </div>
+        }
+      } @else {
+        <fieldset [disabled]="submitting()">
+          <div class="title-edit-container">
+            <textarea
+              class="title-textarea"
+              rows="2"
+              maxlength="150"
+              [(ngModel)]="editedTitle"
+              [placeholder]="titlePlaceholder">
+            </textarea>
+
+            <div class="inline-edit-actions">
+              <button type="button" class="btn-cancel small" [disabled]="submitting()" (click)="onCancel()">
+                {{ 'commons.cancel' | transloco }}
+              </button>
+              <button type="button" class="btn-submit small" [disabled]="submitting()" (click)="onSubmit()">
+                {{ 'commons.save' | transloco }}
+              </button>
+            </div>
+          </div>
+        </fieldset>
+      }
+
+      <!-- Episodic context for Series -->
+      @if (item.serie) {
+        @if (!isEditMode) {
+          <div class="series-info">
+            <span class="series-name" (click)="goToSerieDetail()">{{ item.serie }}</span>
+            @if (hasSeason) {
+              <span class="badge-season" (click)="goToSeasonDetail()">S{{ item.season | number:'2.0-0' }}</span>
+            }
+            @if (hasEpisode) {
+              <span class="badge-episode">E{{ item.episode | number:'2.0-0' }}</span>
+            }
+          </div>
+        }
+      }
+    </div>
+
+    <!-- Overview Text -->
+    @if (item.overview) {
+      <p class="overview-text">{{ item.overview }}</p>
+    }
+
+    <!-- Storage Metadata Tags (Directory, CD, Bookmarks) -->
+     @if (!isEditMode) {
+       <div class="storage-tags">
+         @if (item.directory) {
+           <button class="tag-chip directory" [title]="item.directory" [disabled]="submitting()" (click)="goToDirectory()">
+             <ion-icon name="folder-outline"></ion-icon>
+             <span class="chip-text">{{ item.directory }}</span>
+           </button>
+         }
+
+         @if (item.idCd) {
+           <button class="tag-chip cd" [title]="item.idCd" [disabled]="submitting()" (click)="goToCd()">
+             <ion-icon name="disc-outline"></ion-icon>
+             <span class="chip-text">{{ item.cd }}</span>
+           </button>
+         }
+
+         @if (hasBookmarks) {
+           <button class="tag-chip bookmark" [disabled]="submitting()">
+             <ion-icon name="bookmark"></ion-icon>
+             <span class="chip-text">{{ bookmarksCount }} {{ t('commons.bookmarks') }}</span>
+           </button>
+         }
+       </div>
+     }
+
+    <!-- Action Buttons -->
+    @if (displayDetailButton) {
+      <div class="actions-section">
+        <ion-button size="small" fill="outline" color="primary" [disabled]="submitting()" (click)="onViewDetails()">
+          <ion-icon name="open-outline" slot="start"></ion-icon>
+          {{ 'commons.details' | transloco }}
+        </ion-button>
+      </div>
+    }
+
+    @if (displayRemoveButton) {
+      <div class="actions-section">
+        <ion-button size="small" fill="outline" color="primary" [disabled]="submitting()" (click)="onItemSelected()">
+          <ion-icon name="close-outline" slot="start"></ion-icon>
+          {{ 'commons.remove' | transloco }}
+        </ion-button>
+      </div>
+    }
+
+    @if (displayAddButton) {
+      <div class="actions-section">
+        <ion-button size="small" fill="outline" color="primary" [disabled]="submitting()" (click)="onItemSelected()">
+          <ion-icon name="open-outline" slot="start"></ion-icon>
+          {{ 'commons.add' | transloco }}
+        </ion-button>
+      </div>
+    }
+  </div>
+</div>

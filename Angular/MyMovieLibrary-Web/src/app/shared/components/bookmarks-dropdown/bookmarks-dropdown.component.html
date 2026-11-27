@@ -1,0 +1,23 @@
+<ng-template #bookmarkItemTpl let-item let-clear="clear">
+  <app-bookmark-item
+    [label]="item.bookmark || item.notes"
+    [removable]="multiple() && !!clear && !submitting()"
+    (removed)="clear(item)">
+  </app-bookmark-item>
+</ng-template>
+
+<app-custom-dropdown
+  [header]="header()"
+  [placeholder]="'bookmarks_dropdown.placeholder' | transloco"
+  [items]="items()"
+  bindValue="idBookmark"
+  bindLabel="bookmark"
+  [compareWith]="compareBookmarks"
+  [multiple]="multiple()"
+  [loading]="loading()"
+  [optionTemplate]="bookmarkItemTpl"
+  [labelTemplate]="bookmarkItemTpl"
+  [ngModel]="value()"
+  (ngModelChange)="onValueChange($event)"
+  (blur)="onBlur()">
+</app-custom-dropdown>

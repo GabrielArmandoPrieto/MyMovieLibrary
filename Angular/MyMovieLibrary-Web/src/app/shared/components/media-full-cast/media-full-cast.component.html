@@ -1,0 +1,73 @@
+<div class="full-cast-container">
+  <div class="full-cast-header">
+    <button type="button" class="btn-back" (click)="onBack()">
+      ← {{ 'commons.back' | transloco }}
+    </button>
+    <h2>{{ title() }} @if (releaseYear()) { <span class="year">({{ releaseYear() }})</span> }</h2>
+  </div>
+
+  <div class="columns-wrapper">
+    <!-- COLUMNA REPARTO -->
+    <div class="cast-column">
+      <h3>{{ 'media.cast' | transloco }} <span class="count">{{ cast().length }}</span></h3>
+
+      <div class="person-list">
+        @for (item of sortedCast(); track item.person.idCastAndCrew + '_' + item.character) {
+          <div class="person-row" (click)="onPersonClick(item.person.idCastAndCrew)">
+            <div class="avatar">
+              @if (item.person.profileImgUrl) {
+                <img
+                  [src]="item.person.profileImgUrl"
+                  [alt]="item.person.name"
+                  loading="lazy"
+                  (error)="onImgError($event)"
+                />
+              }
+              <div class="avatar-placeholder">
+                <ion-icon name="person-outline"></ion-icon>
+              </div>
+            </div>
+            <div class="details">
+              <strong class="name">{{ item.person.name }}</strong>
+              <span class="role">{{ item.character }}</span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- COLUMNA EQUIPO (CREW) -->
+    <div class="crew-column">
+      <h3>{{ 'media.crew' | transloco }} <span class="count">{{ crew().length }}</span></h3>
+
+      @for (group of groupedCrew(); track group.department) {
+        <div class="department-group">
+          <h4 class="dept-title">{{ group.department }}</h4>
+          <div class="person-list">
+            @for (item of group.members; track item.person.idCastAndCrew) {
+              <div class="person-row" (click)="onPersonClick(item.person.idCastAndCrew)">
+                <div class="avatar">
+                  @if (item.person.profileImgUrl) {
+                    <img
+                      [src]="item.person.profileImgUrl"
+                      [alt]="item.person.name"
+                      loading="lazy"
+                      (error)="onImgError($event)"
+                    />
+                  }
+                  <div class="avatar-placeholder">
+                    <ion-icon name="person-outline"></ion-icon>
+                  </div>
+                </div>
+                <div class="details">
+                  <strong class="name">{{ item.person.name }}</strong>
+                  <span class="role">{{ item.departmentName }}</span>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

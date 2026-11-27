@@ -1,0 +1,193 @@
+<ion-content [fullscreen]="true">
+  @if (series(); as currentSeries) {
+    <div class="series-detail-container">
+      @if (!showFullCast()) {
+        <!-- HERO BACKDROP HEADER -->
+        <div
+          class="hero-banner"
+          [style.backgroundImage]="currentSeries.backdropImgUrl ? 'url(' + currentSeries.backdropImgUrl + ')' : null"
+        >
+          <div class="banner-overlay">
+            <div class="hero-content">
+              <div class="poster-wrapper">
+                @if (currentSeries.posterImgUrl) {
+                  <img [src]="currentSeries.posterImgUrl" [alt]="currentSeries.title" (error)="onImgError($event)" />
+                } @else {
+                  <div class="poster-placeholder">
+                    <ion-icon name="tv-outline"></ion-icon>
+                  </div>
+                }
+              </div>
+
+              <div class="main-info">
+                <h1 class="title">
+                  {{ currentSeries.title }}
+                  @if (releaseYear()) {
+                    <span class="year">({{ releaseYear() }})</span>
+                  }
+                </h1>
+
+                <div class="meta-row">
+                  <span class="badge status">{{ currentSeries.statusName }}</span>
+                  @if (currentSeries.numberOfSeasons) {
+                    <span class="bullet">•</span>
+                    <span class="meta-item">{{ currentSeries.numberOfSeasons }} {{ 'series.seasons' | transloco }}</span>
+                  }
+                  @if (currentSeries.numberOfEpisodes) {
+                    <span class="bullet">•</span>
+                    <span class="meta-item">{{ currentSeries.numberOfEpisodes }} {{ 'series.episodes' | transloco }}</span>
+                  }
+                  @if (currentSeries.firstAirDate) {
+                    <span class="bullet">•</span>
+                    <span class="meta-item">{{ languageS.formatDate(currentSeries.firstAirDate) }}</span>
+                  }
+                </div>
+
+                <div class="external-links">
+                  @if (currentSeries.imdbUrl) {
+                    <a [href]="currentSeries.imdbUrl" target="_blank" rel="noopener" class="badge-link imdb">IMDb</a>
+                  }
+                  @if (currentSeries.tmdbUrl) {
+                    <a [href]="currentSeries.tmdbUrl" target="_blank" rel="noopener" class="badge-link tmdb">TMDb</a>
+                  }
+                </div>
+
+                <div class="overview-section">
+                  <h3>{{ 'series.overview' | transloco }}</h3>
+                  <p>{{ currentSeries.overview }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MAIN BODY CONTENT -->
+        <div class="content-body">
+          <div class="left-column">
+            <!-- REPARTO Y EQUIPO TÉCNICO COMPONENTE REUTILIZABLE -->
+            <app-media-cast-crew
+              [cast]="currentSeries.cast"
+              [crew]="currentSeries.crew"
+              (viewFullCastRequested)="toggleFullCast(true)"
+            >
+            </app-media-cast-crew>
+
+            <!-- SECCIÓN DE TEMPORADAS -->
+            @if (currentSeries.seasons && currentSeries.seasons.length > 0) {
+              <section class="seasons-section">
+                <h2>{{ 'series.seasons_title' | transloco }}</h2>
+                <div class="seasons-grid">
+                  @for (season of currentSeries.seasons; track season.idTvSerieSeason) {
+                    <div class="season-card" (click)="onSeasonClick(season)">
+                      <div class="season-poster">
+                        @if (season.posterImgUrl) {
+                          <img [src]="season.posterImgUrl" [alt]="season.title" loading="lazy" (error)="onImgError($event)" />
+                        } @else {
+                          <div class="poster-placeholder">
+                            <ion-icon name="film-outline"></ion-icon>
+                          </div>
+                        }
+                      </div>
+                      <div class="season-info">
+                        <strong class="season-title">{{ season.title }}</strong>
+                        @if (season.airDate) {
+                          <span class="role">{{ languageS.formatDate(season.airDate) }}</span>
+                        }
+                      </div>
+                    </div>
+                  }
+                </div>
+              </section>
+            }
+          </div>
+
+          <!-- SIDEBAR DE UBICACIÓN Y BOOKMARKS (IDÉNTICO A MOVIES) -->
+          <div class="right-column sidebar">
+            @if (isOnEditMode() && seriesS.currentLanguage() !== 'en') {
+              <button class="btn-translate" [disabled]="isTranslating()" (click)="onTranslate()">
+                @if (!isTranslating()) {
+                  <ion-icon name="language-outline"></ion-icon>
+                  <span>{{ 'commons.btn_translate_from_en' | transloco }}</span>
+                }
+                @else {
+                  <ion-spinner name="crescent"></ion-spinner>
+                  <span>{{ 'commons.translating' | transloco }}</span>
+                }
+              </button>
+              <!-- <button class="btn-translate" [disabled]="isTranslating()" (click)="onTranslateEpisodes()">
+                @if (!isTranslating()) {
+                  <ion-icon name="language-outline"></ion-icon>
+                  <span>{{ 'commons.btn_translate_episodes_from_en' | transloco }}</span>
+                }
+                @else {
+                  <ion-spinner name="crescent"></ion-spinner>
+                  <span>{{ 'commons.translating' | transloco }}</span>
+                }
+              </button> -->
+            }
+
+            <div class="sidebar-block">
+              <button class="download-guide-btn" (click)="onDownloadEpisodeGuide()">
+                <ion-icon name="download-outline"></ion-icon>
+                <span>{{ 'series.download_episode_guide' | transloco }}</span>
+              </button>
+            </div>
+
+            @if (currentSeries.directory) {
+              <div class="sidebar-block">
+                <div
+                  class="location-chip directory"
+                  (click)="onNavigateToDirectory(currentSeries.directory.idDirectory)"
+                >
+                  <ion-icon name="folder-outline"></ion-icon>
+                  <span>{{ currentSeries.directory.directory }}</span>
+                </div>
+              </div>
+            }
+
+            @if (currentSeries.cd) {
+              <div class="sidebar-block">
+                <div
+                  class="location-chip cd"
+                  (click)="onNavigateToCd(currentSeries.cd.idCd)"
+                >
+                  <ion-icon name="disc-outline"></ion-icon>
+                  <span>{{ currentSeries.cd.cd }}</span>
+                </div>
+              </div>
+            }
+
+            @if (isOnEditMode()) {
+              <div class="sidebar-block">
+                <app-bookmarks-dropdown
+                  [multiple]="true"
+                  [ngModel]="currentSeries.bookmarks ?? []"
+                  (debounceChange)="onBookmarksChanged($event)"
+                >
+                </app-bookmarks-dropdown>
+              </div>
+            } @else if (currentSeries.bookmarks?.length) {
+              <div class="sidebar-block">
+                <div class="tags-list">
+                  @for (b of currentSeries.bookmarks; track b.idBookmark) {
+                    <app-bookmark-item [label]="b.bookmark" [removable]="false" />
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      } @else {
+        <!-- VISTA COMPLETA DE REPARTO Y EQUIPO -->
+        <app-media-full-cast
+          [title]="currentSeries.title"
+          [releaseYear]="releaseYear()"
+          [cast]="currentSeries.cast"
+          [crew]="currentSeries.crew"
+          (backRequested)="toggleFullCast(false)"
+        >
+        </app-media-full-cast>
+      }
+    </div>
+  }
+</ion-content>

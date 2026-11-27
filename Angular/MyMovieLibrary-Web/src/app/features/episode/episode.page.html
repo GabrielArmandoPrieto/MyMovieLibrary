@@ -1,0 +1,142 @@
+<ion-content [fullscreen]="true">
+  @if (episode(); as currentEpisode) {
+    <div class="episode-detail-container">
+      @if (!showFullCast()) {
+        <!-- HERO BANNER -->
+        <div class="hero-banner">
+          <div class="banner-overlay">
+            <div class="hero-content">
+              <div class="backdrop-wrapper">
+                @if (currentEpisode.episodeImgUrl) {
+                  <img [src]="currentEpisode.episodeImgUrl" [alt]="currentEpisode.title" (error)="onImgError($event)" />
+                } @else {
+                  <div class="poster-placeholder">
+                    <ion-icon name="tv-outline"></ion-icon>
+                  </div>
+                }
+              </div>
+
+              <div class="main-info">
+                <div class="breadcrumbs">
+                  <span class="link" (click)="onNavigateToSeries(currentEpisode.idTvSerie)">
+                    {{ currentEpisode.tvSerie }}
+                  </span>
+                  <span class="separator">•</span>
+                  <span class="link" (click)="onNavigateToSeason(currentEpisode.idTvSerieSeason)">
+                    {{ 'episode.season' | transloco }} {{ currentEpisode.season }}
+                  </span>
+                </div>
+
+                <h1 class="title">
+                  <span class="ep-badge">E{{ currentEpisode.episode }}</span>
+                  {{ currentEpisode.title }}
+                </h1>
+
+                <div class="meta-row">
+                  @if (currentEpisode.airDate) {
+                    <span class="meta-item">{{ languageS.formatDate(currentEpisode.airDate) }}</span>
+                  }
+                  @if (currentEpisode.airDate && currentEpisode.runTime) {
+                    <span class="bullet">•</span>
+                  }
+                  @if (currentEpisode.runTime) {
+                    <span class="meta-item">{{ currentEpisode.runTime }}m</span>
+                  }
+                </div>
+
+                @if (currentEpisode.overview) {
+                  <div class="overview-section">
+                    <h3>{{ 'episode.overview' | transloco }}</h3>
+                    <p>{{ currentEpisode.overview }}</p>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MAIN BODY CONTENT -->
+        <div class="content-body">
+          <div class="left-column">
+            <!-- REPARTO Y EQUIPO DEL EPISODIO -->
+            <app-media-cast-crew
+              [cast]="currentEpisode.cast ?? []"
+              [crew]="currentEpisode.crew ?? []"
+              (viewFullCastRequested)="toggleFullCast(true)"
+            >
+            </app-media-cast-crew>
+          </div>
+
+          <!-- SIDEBAR DE UBICACIÓN Y BOOKMARKS -->
+          <div class="right-column sidebar">
+            @if (isOnEditMode() && episodeS.currentLanguage() !== 'en') {
+              <button class="btn-translate" [disabled]="isTranslating()" (click)="onTranslate()">
+                @if (!isTranslating()) {
+                  <ion-icon name="language-outline"></ion-icon>
+                  <span>{{ 'commons.btn_translate_from_en' | transloco }}</span>
+                }
+                @else {
+                  <ion-spinner name="crescent"></ion-spinner>
+                  <span>{{ 'commons.translating' | transloco }}</span>
+                }
+              </button>
+            }
+
+            @if (currentEpisode.directory) {
+              <div class="sidebar-block">
+                <div
+                  class="location-chip directory"
+                  (click)="onNavigateToDirectory(currentEpisode.directory.idDirectory)"
+                >
+                  <ion-icon name="folder-outline"></ion-icon>
+                  <span>{{ currentEpisode.directory.directory }}</span>
+                </div>
+              </div>
+            }
+
+            @if (currentEpisode.cd) {
+              <div class="sidebar-block">
+                <div
+                  class="location-chip cd"
+                  (click)="onNavigateToCd(currentEpisode.cd.idCd)"
+                >
+                  <ion-icon name="disc-outline"></ion-icon>
+                  <span>{{ currentEpisode.cd.cd }}</span>
+                </div>
+              </div>
+            }
+
+            @if (isOnEditMode()) {
+              <div class="sidebar-block">
+                <app-bookmarks-dropdown
+                  [multiple]="true"
+                  [ngModel]="currentEpisode.bookmarks ?? []"
+                  (debounceChange)="onBookmarksChanged($event)"
+                >
+                </app-bookmarks-dropdown>
+              </div>
+            } @else if (currentEpisode.bookmarks?.length) {
+              <div class="sidebar-block">
+                <div class="tags-list">
+                  @for (b of currentEpisode.bookmarks; track b.idBookmark) {
+                    <app-bookmark-item [label]="b.bookmark" [removable]="false" />
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      } @else {
+        <!-- VISTA COMPLETA DE REPARTO Y EQUIPO -->
+        <app-media-full-cast
+          [title]="currentEpisode.title"
+          [releaseYear]="currentEpisode.season ? 'T' + currentEpisode.season + 'E' + currentEpisode.episode : ''"
+          [cast]="currentEpisode.cast ?? []"
+          [crew]="currentEpisode.crew ?? []"
+          (backRequested)="toggleFullCast(false)"
+        >
+        </app-media-full-cast>
+      }
+    </div>
+  }
+</ion-content>

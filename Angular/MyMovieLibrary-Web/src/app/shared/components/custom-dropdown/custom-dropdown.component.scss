@@ -1,0 +1,46 @@
+:host {
+  display: block;
+  width: 100%;
+
+  &.disabled,
+  &[disabled] {
+    pointer-events: none;
+    opacity: 0.6;
+    filter: grayscale(40%);
+  }
+}
+
+.custom-dropdown-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+
+  .dropdown-header {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #374151;
+  }
+
+  .desktop-select-wrapper {
+    width: 100%;
+
+    /* Ajustes visuales para integrar ng-select con el tema de la app */
+    .ng-select.custom-ng-select {
+      .ng-select-container {
+        border-radius: 8px;
+        border-color: #d1d5db;
+        min-height: 42px;
+
+        &:hover {
+          border-color: #9ca3af;
+        }
+      }
+
+      &.ng-select-focused:not(.ng-select-opened) > .ng-select-container {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+      }
+    }
+  }
+}

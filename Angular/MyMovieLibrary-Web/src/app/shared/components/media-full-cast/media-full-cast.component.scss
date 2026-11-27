@@ -1,0 +1,146 @@
+:host {
+  --ion-background-color: #ffffff;
+  --ion-background-color-rgb: 255, 255, 255;
+  --ion-item-background: #ffffff;
+  --ion-card-background: #ffffff;
+
+  display: block;
+  background-color: #ffffff !important;
+}
+
+.full-cast-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem;
+
+  .full-cast-header {
+    margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    padding-bottom: 1rem;
+
+    .btn-back {
+      background: none;
+      border: none;
+      color: var(--primary-color, #007bff);
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 0.5rem;
+      padding: 0;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      margin: 0;
+      .year {
+        opacity: 0.6;
+        font-weight: 300;
+      }
+    }
+  }
+
+  .columns-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1.2rem;
+      .count {
+        opacity: 0.5;
+        font-size: 1rem;
+      }
+    }
+
+    .person-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+
+      .person-row {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        cursor: pointer;
+        padding: 0.4rem;
+        border-radius: 6px;
+        transition: background-color 0.2s ease;
+
+        &:hover {
+          background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        .avatar {
+          position: relative;
+          width: 50px;
+          height: 65px;
+          border-radius: 6px;
+          overflow: hidden;
+          background: #cbd5e1;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+
+          img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 2;
+          }
+
+          .avatar-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            color: #64748b;
+            font-size: 1.6rem;
+            z-index: 1;
+          }
+        }
+
+        .details {
+          display: flex;
+          flex-direction: column;
+
+          .name {
+            font-size: 0.95rem;
+            color: var(--text-color, #111);
+          }
+
+          .role {
+            font-size: 0.8rem;
+            color: #666;
+          }
+        }
+      }
+    }
+
+    .crew-column {
+      .department-group {
+        margin-bottom: 2rem;
+
+        .dept-title {
+          font-size: 1rem;
+          color: #64748b;
+          border-bottom: 1px solid #e2e8f0;
+          padding-bottom: 0.3rem;
+          margin-bottom: 0.8rem;
+        }
+      }
+    }
+  }
+}

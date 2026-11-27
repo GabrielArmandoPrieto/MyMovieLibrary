@@ -1,0 +1,44 @@
+<div class="login-wrapper" *transloco="let t; prefix: 'login'">
+  <div class="login-card">
+    <div class="login-header">
+      <h2>{{ t('title') }}</h2>
+      <p>{{ t('subtitle') }}</p>
+    </div>
+
+    <form (submit)="onLogin($event)">
+      <fieldset [disabled]="submitting()">
+        <div class="form-group">
+          <label for="username">{{ t('label_username') }}</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            [(ngModel)]="payload.username"
+            [placeholder]="t('placeholder_username')"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">{{ t('label_password') }}</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            [(ngModel)]="payload.password"
+            [placeholder]="t('placeholder_password')"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn-primary">
+          {{ t('submit') }}
+        </button>
+      </fieldset>
+
+      @if (errorType()) {
+        <app-alert-message [message]="t(errorType()!.toString())" />
+      }
+    </form>
+  </div>
+</div>

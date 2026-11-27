@@ -1,0 +1,160 @@
+/* Touch feedback and double-tap zoom prevention */
+.brand-logo-wrapper,
+.brand-top-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+/* Desktop Edit Pencil Icon */
+.desktop-edit-icon {
+  font-size: 1.1rem;
+  color: #2563eb;
+  margin-left: 4px;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+/* Mobile Edit Pencil Icon */
+.mobile-edit-icon {
+  font-size: 1rem;
+  color: #2563eb;
+  margin-left: 4px;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Default Mobile Layout: Column flow */
+.desktop-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+}
+
+.sidebar {
+  display: none;
+}
+
+.desktop-logo-img {
+  width: 28px;
+  height: 32px;
+}
+
+.main-content-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header layout structure */
+.app-top-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  padding: 0 12px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  box-sizing: border-box;
+
+  @media (min-width: 768px) {
+    padding: 0 20px;
+  }
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header-status {
+  display: flex;
+  align-items: center;
+}
+
+/* Header actions (Lang, Logout/Login) */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+
+  @media (min-width: 768px) {
+    gap: 12px;
+  }
+
+  .lang-badge-btn {
+    padding: 2px 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    background: #ffffff;
+    color: #374151;
+    cursor: pointer;
+  }
+
+  .header-logout-btn,
+  .header-login-btn {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #374151;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px 6px;
+    white-space: nowrap;
+  }
+}
+
+/* Desktop Layout (768px and up) */
+@media (min-width: 768px) {
+  .desktop-shell {
+    display: flex;
+    flex-direction: row;
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f5f8;
+  }
+
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 260px;
+    height: 100%;
+    background: #ffffff;
+    border-right: 1px solid #e0e0e0;
+    flex-shrink: 0;
+  }
+
+  .main-content-wrapper {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .router-container {
+    width: 100%;
+    flex: 1;
+  }
+}

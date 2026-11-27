@@ -1,0 +1,35 @@
+<div class="cast-crew-section">
+  <div class="section-header">
+    <h3>{{ 'media.top_cast' | transloco }}</h3>
+  </div>
+
+  <div class="cast-carousel">
+    @for (member of topCast(); track member.person.idCastAndCrew) {
+      <div class="cast-card" (click)="onPersonClick(member.person.idCastAndCrew)">
+        <div class="avatar-wrapper">
+          @if (member.person.profileImgUrl) {
+            <img
+              [src]="member.person.profileImgUrl"
+              [alt]="member.person.name"
+              loading="lazy"
+              (error)="onImgError($event)"
+            />
+          }
+          <div class="placeholder-avatar">
+            <ion-icon name="person-outline"></ion-icon>
+          </div>
+        </div>
+        <div class="cast-info">
+          <strong class="person-name">{{ member.person.name }}</strong>
+          <span class="character-name">{{ member.character }}</span>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="full-cast-link">
+    <button type="button" class="btn-link" (click)="onViewFullCast()">
+      {{ 'media.full_cast_crew_link' | transloco }} →
+    </button>
+  </div>
+</div>

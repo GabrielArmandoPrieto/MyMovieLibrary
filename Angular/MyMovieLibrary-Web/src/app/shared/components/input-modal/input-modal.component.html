@@ -1,0 +1,46 @@
+<ion-modal [isOpen]="inputS.isOpen()" (didDismiss)="onCancel()" class="custom-input-modal">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>
+          {{ (inputS.options().titleKey || 'inputs.new_folder_title') | transloco }}
+        </ion-title>
+      </ion-toolbar>
+    </ion-header>
+
+    <div class="modal-body">
+      @if (inputS.options().messageKey) {
+        <p class="modal-message">{{ inputS.options().messageKey! | transloco }}</p>
+      }
+
+      <div class="input-field-wrapper">
+        <textarea
+          rows="3"
+          class="custom-textarea-input"
+          [attr.maxlength]="inputS.options().maxLength"
+          [placeholder]="(inputS.options().placeholderKey || 'inputs.new_folder_placeholder') | transloco"
+          [ngModel]="inputS.inputValue()"
+          (ngModelChange)="inputS.inputValue.set($event)"
+          (keydown.enter)="onKeydownEnter($event)"
+          autofocus></textarea>
+      </div>
+    </div>
+
+    <ion-footer>
+      <ion-toolbar>
+        <ion-buttons slot="end">
+          <ion-button fill="clear" color="medium" (click)="onCancel()">
+            {{ (inputS.options().cancelTextKey || 'commons.cancel') | transloco }}
+          </ion-button>
+          <ion-button
+            fill="solid"
+            color="primary"
+            [disabled]="!inputS.isModified()"
+            (click)="onConfirm()">
+            {{ (inputS.options().confirmTextKey || 'commons.confirm') | transloco }}
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-footer>
+  </ng-template>
+</ion-modal>

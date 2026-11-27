@@ -1,0 +1,7 @@
+<div class="bookmark-chip">
+  <ion-icon name="bookmark-outline" class="bookmark-icon"></ion-icon>
+  <span class="bookmark-text">{{ label() }}</span>
+  @if (removable()) {
+    <span class="btn-remove" (click)="onRemove($event)">✕</span>
+  }
+</div>

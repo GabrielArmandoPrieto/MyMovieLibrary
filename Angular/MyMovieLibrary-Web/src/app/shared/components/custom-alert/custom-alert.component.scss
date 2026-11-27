@@ -1,0 +1,156 @@
+:host {
+  display: block;
+  position: relative;
+  z-index: 9999;
+}
+
+.alert-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  z-index: 9999;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.alert-card {
+  background: #ffffff;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 420px;
+  padding: 1.5rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  animation: scaleUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+
+  .alert-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    .icon-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      flex-shrink: 0;
+
+      ion-icon {
+        font-size: 1.5rem;
+      }
+    }
+
+    .alert-title {
+      margin: 0;
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+  }
+
+  .alert-body {
+    p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: #64748b;
+      line-height: 1.5;
+    }
+  }
+
+  .alert-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+    width: 100%; // Asegura que el contenedor no se desborde
+
+    button {
+      border: none;
+      outline: none;
+      padding: 0.625rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+
+      // FORZAR TAMAÑO CONTENIDO (Evita que el botón se estire o se salga)
+      flex: 0 0 auto;
+      width: auto;
+      max-width: 100%;
+      box-sizing: border-box;
+
+      &:active {
+        transform: scale(0.98);
+      }
+    }
+
+    .btn-cancel {
+      background-color: #f1f5f9;
+      color: #475569;
+
+      &:hover {
+        background-color: #e2e8f0;
+      }
+    }
+
+    .btn-confirm {
+      background-color: #4f46e5;
+      color: #ffffff;
+
+      &:hover {
+        background-color: #4338ca;
+      }
+    }
+  }
+
+  // Visual variants depending on alert type
+  &.error {
+    .icon-wrapper {
+      background-color: #fef2f2;
+      color: #ef4444;
+    }
+  }
+
+  &.confirm {
+    .icon-wrapper {
+      background-color: #f0fdf4;
+      color: #16a34a;
+    }
+  }
+
+  &.info, &.alert {
+    .icon-wrapper {
+      background-color: #eff6ff;
+      color: #2563eb;
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

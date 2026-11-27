@@ -1,0 +1,11 @@
+@if (hadMessage) {
+  <div class="alert-box" [ngClass]="type">
+    @if (message) {
+      <p>{{ message }}</p>
+    }
+
+    @if (translocoMessage) {
+      <p>{{ message }}</p>
+    }
+  </div>
+}

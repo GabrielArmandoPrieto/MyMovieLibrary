@@ -1,0 +1,130 @@
+.crawl-item-card {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 8px;
+  background-color: var(--card-background, #1e1e1e);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  margin-bottom: 1rem;
+
+  .poster-container {
+    position: relative;
+    width: 100px;
+    height: 150px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    overflow: hidden;
+    background-color: var(--neutral-color, #2a2a2a);
+
+    .poster-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .no-poster {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--neutral-color, #2a2a2a);
+
+      ion-icon, i {
+        font-size: 2.5rem;
+        color: var(--text-muted, #888888);
+      }
+    }
+
+    .badge-db {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      padding: 2px 6px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      border-radius: 4px;
+      background-color: var(--primary-color, #007bff);
+      color: #ffffff;
+    }
+  }
+
+  .item-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1;
+
+    .item-header {
+      .item-title {
+        margin: 0;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--text-main, #ffffff);
+
+        .release-year {
+          display: inline;
+          font-size: 0.95rem;
+          font-weight: 400;
+          color: var(--text-muted, #888888);
+          margin-left: 0.35rem;
+        }
+      }
+    }
+
+    .overview-text {
+      font-size: 0.9rem;
+      color: var(--text-secondary, #cccccc);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin: 0.5rem 0;
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: flex-end;
+      align-items: center;
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        padding: 0.35rem 0.75rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        border-radius: 6px;
+        border: none;
+        cursor: pointer;
+        transition: opacity 0.2s ease, background-color 0.2s ease;
+
+        ion-icon, i {
+          font-size: 1.1rem;
+          line-height: 1;
+        }
+
+        &:hover {
+          opacity: 0.9;
+        }
+
+        &.btn-detail {
+          background-color: var(--secondary-button-bg, #3a3a3a);
+          color: var(--secondary-button-text, #ffffff);
+
+          ion-icon {
+            color: currentColor;
+          }
+        }
+
+        &.btn-crawl {
+          background-color: var(--accent-color, #28a745);
+          color: #ffffff;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,108 @@
+:host {
+  display: block;
+}
+
+.active-task-container {
+  display: flex;
+  align-items: center;
+
+  .task-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.4rem 0.85rem;
+    background: var(--ion-color-step-50, rgba(255, 255, 255, 0.08));
+    border: 1px solid var(--ion-color-step-150, rgba(255, 255, 255, 0.15));
+    border-radius: 20px;
+    max-width: 340px;
+    backdrop-filter: blur(4px);
+
+    .poster-preview {
+      width: 36px;
+      height: 52px;
+      flex-shrink: 0;
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--ion-color-step-100, #333);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .no-poster-placeholder {
+        width: 100%;
+        height: 100%;
+        background: var(--ion-color-step-200, #444);
+      }
+    }
+
+    .task-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+
+      h4 {
+        margin: 0;
+        font-size: 0.825rem;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        color: var(--ion-text-color, inherit);
+      }
+
+      .step-status {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-size: 0.7rem;
+
+        .step-label {
+          color: var(--ion-color-step-600, #9ca3af);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        .percentage-label {
+          color: var(--ion-color-primary, #3b82f6);
+          font-weight: 700;
+          font-variant-numeric: tabular-nums;
+        }
+      }
+
+      .progress-bar-background {
+        width: 100%;
+        height: 3px;
+        background: var(--ion-color-step-150, rgba(255, 255, 255, 0.2));
+        border-radius: 9999px;
+        overflow: hidden;
+
+        .progress-bar-fill {
+          height: 100%;
+          background: var(--ion-color-primary, #3b82f6);
+          border-radius: 9999px;
+          transition: width 0.3s ease-out;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .active-task-container .task-card {
+    max-width: 220px;
+    padding: 0.3rem 0.6rem;
+
+    .poster-preview {
+      width: 30px;
+      height: 44px;
+    }
+  }
+}

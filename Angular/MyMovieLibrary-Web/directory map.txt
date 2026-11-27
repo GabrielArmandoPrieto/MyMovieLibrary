@@ -1,0 +1,40 @@
+src/app/
+├── core/                           # Singleton global (Servicios base, Guards, Interceptors)
+│   ├── interceptors/               # Ej: auth.interceptor.ts, error.interceptor.ts
+│   ├── services/                   # Servicios globales (ej: BaseApiService, ThemeService)
+│   └── tokens/                     # InjectionTokens para configuraciones
+│
+├── shared/                         # Elementos reutilizables en toda la app
+│   ├── components/                 # UI pura (ej: poster-card, skeleton-grid, header)
+│   ├── directives/                 # Directivas personalizadas
+│   └── pipes/                      # Pipes utilitarios
+│
+├── domain/                         # 🧠 EL CORAZÓN DE LA POO (Modelos y Abstracciones)
+│   ├── models/                     # Clases de Dominio (Entidades vivas con lógica)
+│   │   ├── media-item.model.ts     # Clase base/abstracta MediaItem
+│   │   ├── movie.model.ts          # class Movie extends MediaItem
+│   │   ├── tv-series.model.ts       # class TvSeries extends MediaItem
+│   │   ├── season.model.ts         # class Season
+│   │   └── episode.model.ts        # class Episode
+│   ├── enums/                      # Enums del dominio (ej: MediaCategory, Languages)
+│   └── mappers/                    # (Opcional) DTO Mappers si la API cambia formato
+│
+├── features/                       # Módulos Funcionales / Pantallas
+│   ├── movies/                     # Módulo de Películas
+│   │   ├── services/               # movie.service.ts (Retorna Observable<Movie>)
+│   │   ├── pages/                  # Vistas completas de Ionic
+│   │   │   ├── movie-list/
+│   │   │   └── movie-detail/
+│   │   └── components/             # Componentes exclusivos de movies
+│   │
+│   ├── tv-series/                  # Módulo de Series
+│   │   ├── services/               # tv-series.service.ts
+│   │   ├── pages/
+│   │   └── components/
+│   │
+│   └── watchlist/                  # Módulo de Mi Lista / Favoritos
+│       └── ...
+│
+├── app.component.ts
+├── app.routes.ts
+└── app.config.ts

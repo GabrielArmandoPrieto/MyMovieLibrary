@@ -1,0 +1,86 @@
+<ion-content class="directory-explorer-container">
+  <ng-content *transloco="let t; prefix: 'bookmarks'">
+    <div class="explorer-header">
+      <app-bookmarks-dropdown
+        [multiple]="false"
+        [ngModel]="selectedBookmarkId()"
+        [disabled]="submitting()"
+        (ngModelChange)="onBookmarkSelected($event)">
+      </app-bookmarks-dropdown>
+
+      @if (editModeS.isOnEditMode()) {
+        <div class="header-actions">
+          <!-- Botón Nuevo: Solo visible/utilizable si está en inglés -->
+          @if (isEnglish()) {
+            <button
+              type="button"
+              class="btn-action small"
+              [disabled]="submitting()"
+              (click)="clearForm()">
+              <ion-icon name="add-outline"></ion-icon>
+              {{ t('new') }}
+            </button>
+          }
+
+          <!-- Botón Guardar: Deshabilitado si intenta crear fuera de inglés -->
+          <button
+            type="button"
+            class="btn-action small"
+            [disabled]="!canSave()"
+            (click)="saveBookmark()">
+            <ion-icon name="save-outline"></ion-icon>
+            {{ t('save') }}
+          </button>
+
+          <button
+            type="button"
+            class="btn-cancel small"
+            [disabled]="submitting() || !selectedBookmarkId()"
+            (click)="deleteBookmark()">
+            <ion-icon name="trash-outline"></ion-icon>
+            {{ t('delete') }}
+          </button>
+        </div>
+      }
+    </div>
+
+    <fieldset [disabled]="submitting()" class="explorer-fieldset">
+      <div class="bookmark-detail-panel">
+        @if (editModeS.isOnEditMode()) {
+          <div class="form-group">
+            <label>{{ t('name_label') }}</label>
+            <input
+              type="text"
+              class="form-control"
+              [disabled]="isCreating() && !isEnglish()"
+              [ngModel]="formBookmark()"
+              (ngModelChange)="formBookmark.set($event)"
+              [placeholder]="t('name_placeholder')" />
+          </div>
+
+          <div class="form-group">
+            <label>{{ t('notes_label') }}</label>
+            <textarea
+              class="form-control"
+              rows="4"
+              [disabled]="isCreating() && !isEnglish()"
+              [ngModel]="formNotes()"
+              (ngModelChange)="formNotes.set($event)"
+              [placeholder]="t('notes_placeholder')">
+            </textarea>
+          </div>
+        } @else {
+          @if (selectedBookmarkId()) {
+            <div class="read-only-detail">
+              <p class="notes-text">{{ formNotes() || t('no_notes') }}</p>
+            </div>
+          } @else {
+            <div class="empty-selection">
+              <p>{{ t('select_prompt') }}</p>
+            </div>
+          }
+        }
+      </div>
+    </fieldset>
+  </ng-content>
+</ion-content>

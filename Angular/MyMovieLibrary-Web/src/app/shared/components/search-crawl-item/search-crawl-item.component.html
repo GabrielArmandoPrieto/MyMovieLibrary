@@ -1,0 +1,57 @@
+<div class="crawl-item-card" *transloco="let t; read: 'search_crawl'">
+  <div class="poster-container">
+    @if (item().posterPath && !hasImageError()) {
+      <img
+        [src]="item().posterPath"
+        [alt]="item().title"
+        class="poster-img"
+        loading="lazy"
+        (error)="onImageError()" />
+    } @else {
+      <div class="no-poster">
+        @switch (item().mediaType) {
+          @case ('movie') {
+            <ion-icon name="film-outline"></ion-icon>
+          }
+          @case ('tv') {
+            <ion-icon name="tv-outline"></ion-icon>
+          }
+          @case ('person') {
+            <ion-icon name="person-outline"></ion-icon>
+          }
+          @default {
+            <ion-icon name="image-outline"></ion-icon>
+          }
+        }
+      </div>
+    }
+
+    @if (item().idItemOnDB) {
+      <span class="badge-db">{{ t('already_in_db') }}</span>
+    }
+  </div>
+
+  <div class="item-content">
+    <div class="item-header">
+      <h3 class="item-title">{{ item().title }}@if (year()) { <span class="release-year">({{ year() }})</span> }</h3>
+    </div>
+
+    @if (item().overview) {
+      <p class="overview-text">{{ item().overview }}</p>
+    }
+
+    <div class="item-actions">
+      <button type="button" class="btn btn-detail small" (click)="onDetail()" [disabled]="submitting()">
+        <ion-icon name="open-outline"></ion-icon>
+        <span>{{ t('btn_detail') }}</span>
+      </button>
+
+      @if (canCrawl()) {
+        <button type="button" class="btn btn-crawl small" (click)="onCrawl()" [disabled]="submitting()">
+          <ion-icon name="download-outline"></ion-icon>
+          <span>{{ t('btn_crawl') }}</span>
+        </button>
+      }
+    </div>
+  </div>
+</div>
